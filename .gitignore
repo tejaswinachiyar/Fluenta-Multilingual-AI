@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build output
+dist/
+build/
+.next/
+out/
+
+# Deployment
+.netlify/
+.vercel/
+
+# IDE configuration
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# Logs and cache
+*.log
+.cache/
+coverage/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+# Nested project copy
+/sih-Fluenta-tool/

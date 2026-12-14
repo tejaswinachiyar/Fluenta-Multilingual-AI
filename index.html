@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Fluenta AI | Tribal Language Pedagogy & Real-Time Translation</title>
+<meta name="description" content="AI-Powered Fluenta Pedagogy & Real-Time Translation Tool for Santhali, Mundari & Ho tribal languages"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans:wght@300;400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --primary:#7c3aed;
+  --primary-hover:#6d28d9;
+  --secondary:#f59e0b;
+  --text:#1e1b4b;
+  --text2:#475569;
+  --text3:#94a3b8;
+  --bg-main:#f5f3ff;
+  --sidebar-bg:#ffffff;
+  --glass:rgba(255,255,255,0.65);
+  --glass2:rgba(255,255,255,0.85);
+  --border:rgba(255,255,255,0.5);
+  --border-glow:rgba(124,58,237,0.22);
+  --glass-panel:rgba(255,255,255,0.7);
+  --dark:rgba(30,27,75,0.03);
+  --font:'Outfit','Plus Jakarta Sans','Noto Sans',sans-serif;
+  --ol:'Noto Sans Ol Chiki','Noto Sans',sans-serif;
+  --rsm:10px;
+  --rmd:16px;
+  --rlg:24px;
+  --rxl:32px;
+  --t:all .3s cubic-bezier(.4,0,.2,1);
+  --sh:0 10px 30px rgba(124,58,237,0.06);
+  --gg:0 4px 16px rgba(16,185,129,0.2);
+  --ga:0 4px 16px rgba(245,158,11,0.25);
+  --backdrop:blur(24px) saturate(120%);
+}
+  --glass:rgba(255,255,255,0.025);--glass2:rgba(255,255,255,0.055);--border:rgba(255,255,255,0.07);
+  --border-glow:rgba(244,185,66,0.22);--glass-panel:rgba(5,12,9,0.45);
+  --dark:rgba(0,0,0,.45);--font:'Outfit','Plus Jakarta Sans','Noto Sans',sans-serif;--ol:'Noto Sans Ol Chiki','Noto Sans',sans-serif;
+  --rsm:8px;--rmd:14px;--rlg:20px;--rxl:28px;--t:all .3s cubic-bezier(.4,0,.2,1);
+  --sh:0 16px 40px rgba(0,0,0,.6);--gg:0 0 28px rgba(45,138,80,.3);--ga:0 0 28px rgba(244,185,66,.3);
+  --backdrop:blur(24px) saturate(120%);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body,button,input,select,textarea,a{font-family:var(--font)}
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  background-color:#f5f3ff;
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.6;
+  position:relative;
+  z-index:0
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:rgba(245, 243, 255, 0.45);
+  z-index:-1;
+  pointer-events:none
+}
+
+/* ── AURORA BACKGROUND CANVAS ── */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-color: #f5f3ff;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  filter: blur(130px);
+  opacity: 0.55;
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+}
+.ab-1 {
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(196, 181, 253, 0.75) 0%, transparent 80%);
+  top: -20%;
+  left: -10%;
+  animation: float-1 25s ease-in-out infinite alternate;
+}
+.ab-2 {
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(254, 205, 211, 0.7) 0%, transparent 80%);
+  top: 10%;
+  right: -10%;
+  animation: float-2 22s ease-in-out infinite alternate;
+}
+.ab-3 {
+  width: 55vw;
+  height: 55vw;
+  background: radial-gradient(circle, rgba(207, 250, 254, 0.75) 0%, transparent 80%);
+  bottom: -20%;
+  left: 20%;
+  animation: float-3 30s ease-in-out infinite alternate;
+}
+.ab-4 {
+  width: 45vw;
+  height: 45vw;
+  background: radial-gradient(circle, rgba(253, 230, 138, 0.5) 0%, transparent 80%);
+  bottom: 20%;
+  right: 15%;
+  animation: float-4 26s ease-in-out infinite alternate;
+}
+
+@keyframes float-1 {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { transform: translate(8%, 10%) rotate(120deg) scale(1.12); }
+}
+@keyframes float-2 {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1.1); }
+  100% { transform: translate(-10%, 8%) rotate(-90deg) scale(0.9); }
+}
+@keyframes float-3 {
+  0% { transform: translate(0, 0) rotate(0deg) scale(0.95); }
+  100% { transform: translate(6%, -12%) rotate(180deg) scale(1.15); }
+}
+@keyframes float-4 {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { transform: translate(-8%, 5%) rotate(-60deg) scale(1.08); }
+}
+
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(124, 58, 237, 0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.012) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(circle at 50% 50%, black, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black, transparent 85%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ── LAYOUT ── */
+#app{display:flex;min-height:100vh;position:relative;z-index:1}
+#main{margin-left:72px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+
+/* ── SIDEBAR ── */
+#sb{position:fixed;left:0;top:0;bottom:0;width:80px;background:var(--sidebar-bg);border-right:1px solid rgba(124,58,237,0.08);box-shadow:4px 0 24px rgba(124,58,237,0.02);display:flex;flex-direction:column;align-items:center;padding:20px 0;z-index:100;transition:width 0.35s cubic-bezier(0.4, 0, 0.2, 1);overflow:hidden}
+#sb:hover{width:260px;box-shadow:10px 0 40px rgba(124,58,237,0.05);border-right:1px solid rgba(124,58,237,0.15)}
+.logo{display:flex;align-items:center;gap:12px;padding:10px 18px;margin-bottom:32px;white-space:nowrap;width:100%;cursor:pointer}
+.logo-ic{width:44px;height:44px;min-width:44px;background:linear-gradient(135deg,#7c3aed,#f59e0b);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 16px rgba(124,58,237,0.25)}
+.logo-tx{font-size:18px;font-weight:800;color:var(--primary);opacity:0;transform:translateX(-8px);transition:opacity 0.2s,transform 0.2s}
+.logo-sub{font-size:10px;color:var(--text3);font-weight:500;display:block}
+#sb:hover .logo-tx{opacity:1;transform:translateX(0)}
+.nav-list{list-style:none;width:100%;flex:1;display:flex;flex-direction:column;gap:8px;padding:0 12px}
+.nav-list a{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:var(--rmd);text-decoration:none;color:var(--text2);font-size:15px;font-weight:500;white-space:nowrap;transition:var(--t)}
+.nav-list a:hover{background:rgba(124,58,237,0.04);color:var(--primary)}
+.nav-list a.active{background:var(--primary);color:#ffffff;box-shadow:0 6px 18px rgba(124,58,237,0.3)}
+.ni{font-size:22px;min-width:32px;text-align:center;transition:var(--t)}
+.nav-list a.active .ni{filter:brightness(2)}
+.nl{opacity:0;transform:translateX(-6px);transition:opacity 0.2s ease 0.05s,transform 0.2s ease 0.05s}
+#sb:hover .nl{opacity:1;transform:translateX(0)}
+.sb-ft{width:100%;padding:12px;border-top:1px solid rgba(124,58,237,0.06);margin-top:auto}
+.lang-badge{display:flex;align-items:center;gap:8px;padding:10px 12px;background:rgba(124,58,237,0.06);border-radius:var(--rsm);font-size:13px;color:var(--primary);white-space:nowrap;font-family:var(--ol)}
+
+/* ── HEADER ── */
+#hdr{position:sticky;top:0;height:72px;background:rgba(255,255,255,0.5);backdrop-filter:var(--backdrop);-webkit-backdrop-filter:var(--backdrop);border-bottom:1px solid rgba(124,58,237,0.06);display:flex;align-items:center;justify-content:space-between;padding:0 32px;z-index:90}
+.ptitle{font-size:20px;font-weight:800;color:var(--text)}
+.pcrumb{font-size:13px;color:var(--text3)}
+.hr{display:flex;align-items:center;gap:16px}
+.stgl{display:flex;background:rgba(124,58,237,0.04);border:1px solid rgba(124,58,237,0.08);border-radius:var(--rmd);padding:4px}
+.sbtn{padding:6px 14px;border:none;background:none;color:var(--text2);font-family:var(--ol);font-size:14px;cursor:pointer;border-radius:8px;transition:var(--t);font-weight:500}
+.sbtn.active{background:var(--primary);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(124,58,237,0.15)}
+.ibt{width:42px;height:42px;border-radius:var(--rmd);border:1px solid rgba(124,58,237,0.08);background:rgba(255,255,255,0.8);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:var(--t);box-shadow:0 4px 12px rgba(0,0,0,0.02)}
+.ibt:hover{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 16px rgba(124,58,237,0.25)}
+.app-pill{padding:6px 16px;background:rgba(124,58,237,0.06);border:1px solid rgba(124,58,237,0.12);border-radius:20px;font-size:12px;font-weight:700;color:var(--primary);letter-spacing:.5px}
+
+/* ── PAGES ── */
+.page{display:none;flex:1;animation:fadeUp .35s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.pp{padding:28px 28px 44px}
+
+/* ── GLASS CARD ── */
+.card{background:var(--glass);backdrop-filter:var(--backdrop);-webkit-backdrop-filter:var(--backdrop);border:1px solid rgba(255,255,255,0.7);border-radius:var(--rlg);box-shadow:var(--sh);transition:var(--t)}
+.card:hover{border-color:var(--primary);box-shadow:0 16px 40px rgba(124,58,237,0.12)}
+.cH{padding:18px 22px 14px;border-bottom:1px solid var(--border);font-size:13px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;justify-content:space-between}
+.cB{padding:22px}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:var(--rmd);border:none;cursor:pointer;font-family:var(--font);font-size:15px;font-weight:600;text-decoration:none;transition:var(--t);white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.03)}
+.bp{background:var(--primary);color:#ffffff;box-shadow:0 6px 20px rgba(124,58,237,0.25)}
+.bp:hover{background:var(--primary-hover);transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,0.35)}
+.bg2{background:#ffffff;border:1px solid rgba(124,58,237,0.12);color:var(--text2)}
+.bg2:hover{background:rgba(124,58,237,0.04);color:var(--primary);border-color:var(--primary)}
+.bgr{background:linear-gradient(135deg,#10b981,#059669);color:#ffffff;border:1px solid rgba(16,185,129,0.2)}
+.bgr:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(16,185,129,0.25)}
+.bsm{padding:7px 14px;font-size:13px;border-radius:var(--rsm)}
+.blg{padding:14px 30px;font-size:16px}
+
+/* ── SECTION HEADER ── */
+.sh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sh::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── HOME ── */
+.hero{
+  background: linear-gradient(135deg, rgba(237, 233, 254, 0.8) 0%, rgba(253, 244, 245, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--rlg);
+  box-shadow: var(--sh);
+  padding: 56px 40px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-in{max-width:580px;position:relative;z-index:2}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;margin-bottom:20px;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.16);border-radius:20px;font-size:13px;font-weight:600;color:var(--primary);letter-spacing:0.5px}
+.hero h1{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.15;color:var(--text);margin-bottom:12px}
+.hero h1 span{background:linear-gradient(135deg,#7c3aed,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-ol{font-family:var(--ol);font-size:22px;color:var(--primary);margin-bottom:14px;font-weight:600}
+.hero-desc{font-size:15px;color:var(--text2);max-width:500px;line-height:1.7;margin-bottom:28px}
+.hero-acts{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:3}
+
+/* Stats Bar */
+.stats-bar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: var(--glass);
+  backdrop-filter: var(--backdrop);
+  -webkit-backdrop-filter: var(--backdrop);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--rmd);
+  padding: 20px;
+  margin: 0 32px 32px;
+  box-shadow: var(--sh);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(124, 58, 237, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--primary);
+}
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+.stat-num {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+}
+.stat-lbl {
+  font-size: 11px;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+/* Tiles */
+.tiles{padding:32px 32px 0}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-bottom:32px}
+.tile{background:var(--glass);backdrop-filter:var(--backdrop);-webkit-backdrop-filter:var(--backdrop);border:1px solid rgba(255,255,255,0.7);border-radius:var(--rmd);padding:16px 20px;cursor:pointer;text-decoration:none;color:var(--text);transition:var(--t);display:flex;align-items:center;gap:16px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.tile:hover{transform:translateY(-4px);background:var(--glass2);border-color:var(--primary);box-shadow:0 12px 28px rgba(124,58,237,0.15)}
+.tic{width:52px;height:52px;min-width:52px;border-radius:14px;background:rgba(124,58,237,0.06);display:flex;align-items:center;justify-content:center;transition:var(--t)}
+.tile:hover .tic{background:rgba(124,58,237,0.12)}
+.tile-img{height:32px;width:32px;object-fit:contain}
+.tile-info{display:flex;flex-direction:column;gap:2px;flex:1}
+.tlbl{font-size:16px;font-weight:700;color:var(--text)}
+.tsub{font-size:13px;color:var(--text2)}
+.tarr{position:absolute;right:14px;bottom:16px;color:var(--text3);transition:var(--t)}
+.tile:hover .tarr{color:var(--amber);transform:translateX(4px)}
+
+/* Lang cards */
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 32px 32px}
+.lc{background:var(--glass);backdrop-filter:var(--backdrop);-webkit-backdrop-filter:var(--backdrop);border:1px solid rgba(255,255,255,0.7);border-radius:var(--rmd);padding:20px;cursor:pointer;transition:var(--t);text-align:center;box-shadow:var(--sh)}
+.lc.act{border-color:var(--primary);background:rgba(124,58,237,0.05);box-shadow:0 8px 24px rgba(124,58,237,0.08)}
+.lc.dis{opacity:0.55;cursor:not-allowed}
+.ls{font-family:var(--ol);font-size:28px;display:block;margin-bottom:6px;color:var(--text)}
+.ln{font-size:16px;font-weight:700;color:var(--text)}
+.lsb{font-size:13px;color:var(--text2)}
+.lst{margin-top:10px;font-size:12px;padding:4px 12px;border-radius:12px;display:inline-block;font-weight:600}
+.lsr{background:rgba(16,185,129,0.12);color:#10b981}
+.lso{background:rgba(148,163,184,0.15);color:var(--text2)}
+
+/* ── TRANSLATOR ── */
+#page-translator{background: linear-gradient(135deg, rgba(8, 20, 14, 0.35), rgba(12, 24, 18, 0.55)), radial-gradient(circle at 10% 20%, rgba(45, 138, 80, 0.1), transparent 45%), radial-gradient(circle at 90% 80%, rgba(244, 185, 66, 0.08), transparent 45%);border-radius:var(--rlg);border:1px solid rgba(255,255,255,0.09);box-shadow:0 24px 60px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.05);margin:28px}
+.tbox{display:grid;grid-template-columns:1fr 52px 1fr;background:rgba(4,10,7,0.55);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);border:1px solid var(--border);border-radius:var(--rxl);overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.03);margin-bottom:18px}
+.tpan{padding:24px;display:flex;flex-direction:column;gap:12px}
+.tlb{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:600;display:flex;align-items:center;gap:8px}
+.ltag{font-size:12px;padding:3px 10px;border-radius:10px;text-transform:none;letter-spacing:0;font-weight:600}
+.lt-h{background:rgba(45,138,80,.25);color:var(--green-lt)}
+.lt-s{background:rgba(244,185,66,.2);color:var(--amber)}
+.tin{flex:1;background:none;border:none;outline:none;color:#fff;font-family:'Noto Sans',sans-serif;font-size:20px;line-height:1.5;resize:none;width:100%;min-height:130px}
+.tin::placeholder{color:rgba(255,255,255,.25);font-size:18px}
+.tmid{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.swp{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#c07814,#f4b942);border:none;cursor:pointer;font-size:18px;color:#000;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(244,185,66,.4);transition:var(--t)}
+.swp:hover{transform:scale(1.1) rotate(180deg)}
+.tout{flex:1;min-height:130px}
+.om{font-family:var(--ol);font-size:28px;color:var(--amber);line-height:1.5;min-height:44px}
+.od{font-size:16px;color:var(--text2);margin-top:6px}
+.or{font-size:14px;color:var(--text3);font-style:italic}
+.tft{padding:14px 24px;border-top:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.mic{width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:24px;transition:var(--t)}
+.m-i{background:rgba(45,138,80,.3);color:var(--green-lt);border:2px solid rgba(45,138,80,.4)}
+.m-r{background:rgba(192,57,43,.75);color:#fff;animation:mp 1.2s ease infinite}
+@keyframes mp{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.5)}50%{box-shadow:0 0 0 14px rgba(192,57,43,0)}}
+.pipe{display:flex;align-items:center;gap:8px;padding:12px 18px;margin-bottom:20px;background:rgba(0,0,0,.35);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--rmd);overflow-x:auto}
+.ps{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--rsm);border:1px solid transparent;font-size:13px;font-weight:500;white-space:nowrap;transition:var(--t)}
+.pi{color:var(--text3);border-color:rgba(255,255,255,.08)}
+.pa{color:var(--amber);border-color:rgba(244,185,66,.4);background:rgba(244,185,66,.08);animation:sb .8s ease infinite}
+.pd{color:var(--green-lt);border-color:rgba(45,138,80,.4);background:rgba(45,138,80,.1)}
+.pe{color:#ff7b6b;border-color:rgba(255,100,80,.4)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.con{width:24px;height:2px;background:var(--border);flex-shrink:0}
+.pt{font-size:11px;color:var(--text3);margin-left:auto}
+@keyframes sb{0%,100%{opacity:1}50%{opacity:.5}}
+.qph{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+
+/* ── PHRASEBOOK ── */
+.srch{position:relative;flex:1}
+.si{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3);pointer-events:none}
+.sinp{width:100%;padding:12px 16px 12px 44px;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--rmd);color:#fff;font-family:var(--font);font-size:15px;outline:none;transition:var(--t)}
+.sinp:focus{border-color:rgba(244,185,66,.5);box-shadow:0 0 0 3px rgba(244,185,66,.1)}
+.sinp::placeholder{color:var(--text3)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.chip{padding:8px 16px;border-radius:20px;border:1px solid var(--border);background:var(--glass);color:var(--text2);font-size:13px;font-weight:600;cursor:pointer;transition:var(--t)}
+.chip:hover,.chip.act{background:rgba(244,185,66,.18);border-color:rgba(244,185,66,.45);color:var(--amber)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.pc{background:var(--glass);backdrop-filter:var(--backdrop);border:1px solid var(--border);border-radius:var(--rmd);padding:16px;display:flex;align-items:flex-start;gap:12px;transition:var(--t);cursor:pointer}
+.pc:hover{border-color:rgba(244,185,66,.4);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.35);background:var(--glass2)}
+.psw{width:10px;min-width:10px;height:38px;border-radius:4px;background:var(--amber)}
+.pco{flex:1}
+.phi{font-size:16px;font-weight:600;color:#fff;margin-bottom:4px}
+.pol{font-family:var(--ol);font-size:18px;color:var(--amber);margin-bottom:2px}
+.pde{font-size:13px;color:var(--text2)}
+.pro{font-size:12px;color:var(--text3);font-style:italic}
+.plb{width:36px;height:36px;border-radius:50%;flex-shrink:0;border:1px solid var(--border);background:rgba(45,138,80,.25);color:var(--green-lt);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:var(--t)}
+.plb:hover,.plb.playing{background:var(--green);color:#fff;box-shadow:var(--gg)}
+.plb.playing{animation:mp .8s ease infinite}
+
+/* ── WORKSHEET ── */
+.wsl{display:grid;grid-template-columns:290px 1fr;gap:24px}
+.wsc{display:flex;flex-direction:column;gap:16px}
+.wss{background:var(--glass);backdrop-filter:var(--backdrop);border:1px solid var(--border);border-radius:var(--rmd);overflow:hidden}
+.wsh{padding:14px 18px;border-bottom:1px solid var(--border);font-size:12px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.5px}
+.wso{padding:12px 18px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:var(--t);font-size:14px;color:var(--text2);border-bottom:1px solid rgba(255,255,255,.04)}
+.wso:last-child{border-bottom:none}
+.wso:hover{background:rgba(244,185,66,.08);color:var(--amber)}
+.wso.sel{background:rgba(244,185,66,.14);color:var(--amber);font-weight:600}
+.wrd{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--t)}
+.wso.sel .wrd{border-color:var(--amber);background:var(--amber)}
+.wso.sel .wrd::after{content:'';width:6px;height:6px;border-radius:50%;background:#000}
+.wprev{background:#fff;border-radius:var(--rlg);padding:32px;color:#1a1a1a;box-shadow:0 16px 48px rgba(0,0,0,.5);min-height:500px;font-family:'Noto Sans',sans-serif}
+.wph{display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:12px;color:#999;font-size:15px}
+
+/* ── LESSONS ── */
+.lgrd{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.lcard{background:var(--glass);backdrop-filter:var(--backdrop);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;cursor:pointer;transition:var(--t)}
+.lcard:hover{transform:translateY(-5px);border-color:rgba(244,185,66,.4);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.lt{height:84px;padding:16px 20px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden}
+.lt::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(20,90,40,.6),rgba(10,40,20,.8))}
+.le{font-size:36px;position:relative;z-index:1}
+.li{position:relative;z-index:1}
+.ll{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--green-lt);font-weight:700}
+.ltt{font-size:15px;font-weight:700;color:#fff}
+.lst2{font-family:var(--ol);font-size:14px;color:var(--amber)}
+.lb{padding:16px 20px}
+.lm{display:flex;gap:14px;margin-bottom:10px}
+.lmi{font-size:12px;color:var(--text3)}
+.lo{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:12px}
+.lch{display:flex;flex-wrap:wrap;gap:6px}
+.lcp{padding:3px 10px;background:rgba(45,138,80,.25);border-radius:12px;font-family:var(--ol);font-size:13px;color:var(--green-lt)}
+.det-view{display:none}
+.det-view.open{display:block}
+.bk{display:flex;align-items:center;gap:8px;color:var(--text2);background:none;border:none;cursor:pointer;font-family:var(--font);font-size:14px;padding:0;margin-bottom:20px;transition:var(--t)}
+.bk:hover{color:var(--amber)}
+.ats{display:flex;flex-direction:column}
+.ats-step{display:flex;gap:16px;position:relative}
+.ats-step::before{content:'';position:absolute;left:23px;top:48px;bottom:-14px;width:2px;background:var(--border)}
+.ats-step:last-child::before{display:none}
+.sd{width:48px;height:48px;border-radius:50%;background:rgba(45,138,80,.25);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;margin-bottom:16px}
+.sb2{background:var(--glass);backdrop-filter:var(--backdrop);border:1px solid var(--border);border-radius:var(--rmd);padding:16px;flex:1;margin-bottom:16px}
+.sn{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:5px}
+.sh2{font-size:15px;font-weight:600;color:#fff;margin-bottom:5px}
+.ss{font-family:var(--ol);font-size:15px;color:var(--amber);line-height:1.6}
+
+/* ── CONTRIBUTE ── */
+.cl{display:grid;grid-template-columns:1fr 340px;gap:24px}
+.ra{background:var(--glass);backdrop-filter:var(--backdrop);border:1px solid var(--border);border-radius:var(--rxl);padding:40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+.bmic{width:100px;height:100px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:42px;background:rgba(45,138,80,.25);border:3px solid rgba(45,138,80,.4);transition:var(--t)}
+.bmic:hover{transform:scale(1.05);box-shadow:0 0 40px rgba(45,138,80,.3)}
+.bmic.rec{background:rgba(192,57,43,.4);border-color:rgba(192,57,43,.5);animation:bp 1s ease infinite}
+@keyframes bp{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.5)}50%{box-shadow:0 0 0 24px rgba(192,57,43,0)}}
+.cinp{width:100%;max-width:440px;padding:14px 18px;background:rgba(255,255,255,.08);border:1px solid var(--border);border-radius:var(--rmd);color:#fff;font-size:16px;font-family:'Noto Sans',sans-serif;outline:none;text-align:center;transition:var(--t)}
+.cinp:focus{border-color:rgba(244,185,66,.5)}
+.cinp::placeholder{color:rgba(255,255,255,.25)}
+.cc{background:var(--glass);backdrop-filter:var(--backdrop);border:1px solid var(--border);border-radius:var(--rlg);padding:24px;margin-bottom:16px}
+.cn{font-size:52px;font-weight:800;background:linear-gradient(135deg,#e8901a,#f4b942);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.ci{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.04);border-radius:var(--rsm);font-size:13px;color:var(--text2);margin-bottom:8px}
+.cav{width:30px;height:30px;border-radius:50%;background:rgba(45,138,80,.25);display:flex;align-items:center;justify-content:center;font-size:14px}
+.pb2{height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.pf{height:100%;border-radius:4px;background:linear-gradient(90deg,#1a5c2e,#4ab870);transition:width .8s ease}
+
+/* ── DASHBOARD ── */
+.dgrd{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.ds{background:var(--glass);backdrop-filter:var(--backdrop);border:1px solid var(--border);border-radius:var(--rmd);padding:22px;position:relative;overflow:hidden}
+.ds::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.da::before{background:linear-gradient(90deg,#c07814,#f4b942)}
+.dg::before{background:linear-gradient(90deg,#1a5c2e,#4ab870)}
+.dr::before{background:linear-gradient(90deg,#8b1515,#c0392b)}
+.db::before{background:linear-gradient(90deg,#0f3d6b,#1976d2)}
+.dic{font-size:28px;margin-bottom:8px}
+.dnu{font-size:34px;font-weight:800;color:#fff;line-height:1}
+.dlb{font-size:13px;color:var(--text3);margin-top:4px}
+.ddt{font-size:12px;color:var(--green-lt);margin-top:4px}
+.dlo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pri{margin-bottom:14px}
+.prh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.prt{font-size:14px;color:var(--text2)}
+.prp{font-size:13px;font-weight:700;color:var(--amber)}
+.prbg{height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.prfi{height:100%;border-radius:4px;background:linear-gradient(90deg,#c07814,#f4b942);transition:width 1s cubic-bezier(.4,0,.2,1)}
+.ai{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(255,255,255,.04);border-radius:var(--rsm);font-size:13px;margin-bottom:8px}
+.aic{width:36px;height:36px;border-radius:var(--rsm);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.aa{background:rgba(244,185,66,.2)}.ag{background:rgba(45,138,80,.2)}.ar{background:rgba(192,57,43,.2)}
+.ade{color:var(--text2);flex:1}.atm{color:var(--text3);white-space:nowrap}
+
+/* ── TOAST ── */
+#toasts{position:fixed;bottom:22px;right:22px;z-index:1000;display:flex;flex-direction:column;gap:8px}
+.toast{padding:12px 18px;border-radius:var(--rmd);font-size:14px;font-weight:500;backdrop-filter:blur(20px);display:flex;align-items:center;gap:10px;border:1px solid;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:320px;animation:ti .3s ease}
+.ts{background:rgba(20,70,35,.95);border-color:rgba(45,138,80,.5);color:#fff}
+.ti2{background:rgba(15,50,90,.95);border-color:rgba(25,118,210,.4);color:#fff}
+.te{background:rgba(70,15,10,.95);border-color:rgba(192,57,43,.5);color:#fff}
+@keyframes ti{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+/* ── ACCESSIBILITY ── */
+body.hc{background:#000}
+body.hc .card,.hc .tile,.hc .pc{background:rgba(0,0,0,.92);border-color:rgba(255,255,255,.3)}
+body.hc .blob{opacity:.1}
+body.lt{font-size:18px}
+body.lt .pol,.lt .om{font-size:24px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .dgrd{grid-template-columns:repeat(2,1fr)}
+  .dlo{grid-template-columns:1fr}
+  .wsl{grid-template-columns:1fr}
+  .cl{grid-template-columns:1fr}
+  .hero-stats{display:none}
+  .hero{padding:32px 22px}
+  .tbox{grid-template-columns:1fr}
+  .tmid{display:none}
+}
+@media(max-width:600px){
+  .tgrid{grid-template-columns:repeat(2,1fr)}
+  .lgrid{grid-template-columns:1fr}
+  .pp{padding:16px 14px 32px}
+}
+
+/* ── PRINT ── */
+@media print{
+  #sb,#hdr,#toasts,#page-home,#page-translator,#page-phrasebook,#page-lessons,#page-contribute,#page-dashboard,.no-print{display:none!important}
+  #page-worksheets{display:block!important}
+  #main{margin-left:0}
+  .wprev{box-shadow:none;border-radius:0}
+  .bg{display:none}
+}
+
+/* ── BILINGUAL QUEST GAME STYLES ── */
+#game-card.shake {
+  animation: shakeCard 0.4s ease;
+}
+@keyframes shakeCard {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+.game-opt.correct {
+  background: var(--green-lt) !important;
+  color: #000 !important;
+  border-color: var(--green-lt) !important;
+  box-shadow: 0 0 16px var(--green-lt) !important;
+  font-weight: bold;
+}
+.game-opt.incorrect {
+  background: #ff7b6b !important;
+  color: #000 !important;
+  border-color: #ff7b6b !important;
+  box-shadow: 0 0 16px #ff7b6b !important;
+  font-weight: bold;
+}
+@keyframes pulse-g {
+  0% { transform: scale(1); box-shadow: 0 4px 20px rgba(244,185,66,.35); }
+  50% { transform: scale(1.02); box-shadow: 0 8px 28px rgba(244,185,66,.65); }
+  100% { transform: scale(1); box-shadow: 0 4px 20px rgba(244,185,66,.35); }
+}
+</style>
+</head>
+<body>
+<div class="grid-overlay"></div>
+<div class="bg">
+  <div class="aurora-container">
+    <div class="aurora-blob ab-1"></div>
+    <div class="aurora-blob ab-2"></div>
+    <div class="aurora-blob ab-3"></div>
+    <div class="aurora-blob ab-4"></div>
+  </div>
+</div>
+
+<div id="app">
+<!-- SIDEBAR -->
+<nav id="sb">
+  <div class="logo" onclick="go('home')">
+    <div class="logo-ic" style="font-size:16px; font-weight:800; color:#fff; font-family:var(--font); letter-spacing:-0.5px">FA</div>
+    <div class="logo-tx"><span data-ui="app_title">Fluenta AI</span><span class="logo-sub" data-ui="app_subtitle">Pedagogy &amp; Translation</span></div>
+  </div>
+  <ul class="nav-list">
+    <li><a href="#home" id="n-home" class="active"><span class="ni">🏠</span><span class="nl" data-ui="home">Home</span></a></li>
+    <li><a href="#translator" id="n-translator"><span class="ni">🎙️</span><span class="nl" data-ui="translator">Translator</span></a></li>
+    <li><a href="#phrasebook" id="n-phrasebook"><span class="ni">📖</span><span class="nl" data-ui="phrasebook">Phrasebook</span></a></li>
+    <li><a href="#worksheets" id="n-worksheets"><span class="ni">🎮</span><span class="nl" data-ui="worksheets">Bilingual Quest</span></a></li>
+    <li><a href="#lessons" id="n-lessons"><span class="ni">🎓</span><span class="nl" data-ui="lessons">Lessons</span></a></li>
+    <li><a href="#contribute" id="n-contribute"><span class="ni">🤝</span><span class="nl" data-ui="contribute">Contribute</span></a></li>
+    <li><a href="#dashboard" id="n-dashboard"><span class="ni">📊</span><span class="nl" data-ui="dashboard">Dashboard</span></a></li>
+  </ul>
+  <div class="sb-ft"><div class="lang-badge"><span>ᱥᱟᱱᱛᱟᱞᱤ</span><span class="nl" style="font-family:var(--font)">Santhali</span></div></div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+<header id="hdr">
+  <div><div class="ptitle" id="hdr-t">Fluenta AI</div><div class="pcrumb" id="hdr-c">AI-Powered Fluenta Pedagogy &amp; Translation Tool</div></div>
+  <div class="hr">
+    <div class="stgl">
+      <button class="sbtn active" data-sc="olchiki">ᱚᱞ ᱪᱤᱠᱤ</button>
+      <button class="sbtn" data-sc="devanagari">देवनागरी</button>
+      <button class="sbtn" data-sc="roman">English</button>
+    </div>
+    <button class="ibt" id="btn-hc" title="Toggle High Contrast">🌙</button>
+    <button class="ibt" id="btn-lt" title="Toggle Large Text">Aa</button>
+    <div class="app-pill">⚡ Fluenta AI</div>
+  </div>
+</header>
+
+<!-- ═══ HOME ═══ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <!-- 3D Globe Illustration matching LinguaVerse -->
+    <img src="assets/images/hero_globe.png" style="position:absolute; right:-40px; top:50%; transform:translateY(-50%); height:110%; width:auto; object-fit:contain; opacity:0.85; z-index:1; pointer-events:none" alt="Globe" />
+    <div class="hero-in">
+      <div class="hero-tag" data-ui="hero_tag">✨ AI Fluenta Translation &amp; Learning</div>
+      <h1 data-ui="hero_title">AI-Powered <span>Fluenta</span><br/>Pedagogy Tool</h1>
+      <div class="hero-ol" data-ui="hero_ol">ᱟᱭ ᱮᱜᱮ ᱯᱚᱲᱦᱟᱣ ᱥᱮᱨᱢᱟ</div>
+      <p class="hero-desc" data-ui="hero_desc">Bridging the language gap in tribal classrooms — real-time Hindi↔Santhali translation, FLN-aligned worksheets, and offline-first voice tools for Santhali, Mundari &amp; Ho communities.</p>
+      <div class="hero-acts">
+        <a href="#translator" class="btn bp blg" data-ui="start_translating">🎙️ Start Translating</a>
+        <a href="#lessons" class="btn bg2 blg" data-ui="view_lessons">View Lessons →</a>
+      </div>
+    </div>
+  </div>
+  <div class="tiles">
+    <div class="sh" data-ui="quick_access_title">Quick Access</div>
+    <div class="tgrid">
+      <a href="#translator" class="tile tg">
+        <div class="tic"><img src="assets/images/tile_translator.png" class="tile-img" alt="Translator" /></div>
+        <div class="tile-info">
+          <div class="tlbl" data-ui="translator">Translator</div>
+          <div class="tsub" data-ui="tile_translator_sub">Hindi ↔ Santhali voice</div>
+        </div>
+        <span class="tarr">→</span>
+      </a>
+      <a href="#phrasebook" class="tile ta">
+        <div class="tic"><img src="assets/images/tile_phrasebook.png" class="tile-img" alt="Phrasebook" /></div>
+        <div class="tile-info">
+          <div class="tlbl" data-ui="phrasebook">Phrasebook</div>
+          <div class="tsub" data-ui="tile_phrasebook_sub">120+ classroom phrases</div>
+        </div>
+        <span class="tarr">→</span>
+      </a>
+      <a href="#worksheets" class="tile tr2">
+        <div class="tic"><img src="assets/images/tile_quest.png" class="tile-img" alt="Bilingual Quest" /></div>
+        <div class="tile-info">
+          <div class="tlbl" data-ui="worksheets">Bilingual Quest</div>
+          <div class="tsub" data-ui="tile_quest_sub">Play translation challenge</div>
+        </div>
+        <span class="tarr">→</span>
+      </a>
+      <a href="#lessons" class="tile tb">
+        <div class="tic"><img src="assets/images/tile_lessons.png" class="tile-img" alt="Lessons" /></div>
+        <div class="tile-info">
+          <div class="tlbl" data-ui="lessons">Lessons</div>
+          <div class="tsub" data-ui="tile_lessons_sub">NIPUN Bharat aligned</div>
+        </div>
+        <span class="tarr">→</span>
+      </a>
+      <a href="#contribute" class="tile tp">
+        <div class="tic"><img src="assets/images/tile_contribute.png" class="tile-img" alt="Contribute" /></div>
+        <div class="tile-info">
+          <div class="tlbl" data-ui="contribute">Contribute</div>
+          <div class="tsub" data-ui="tile_contribute_sub">Teach the App</div>
+        </div>
+        <span class="tarr">→</span>
+      </a>
+      <a href="#dashboard" class="tile tg">
+        <div class="tic"><img src="assets/images/tile_dashboard.png" class="tile-img" alt="Dashboard" /></div>
+        <div class="tile-info">
+          <div class="tlbl" data-ui="dashboard">Dashboard</div>
+          <div class="tsub" data-ui="tile_dashboard_sub">Teacher progress</div>
+        </div>
+        <span class="tarr">→</span>
+      </a>
+    </div>
+    <div class="sh" data-ui="active_language_title">Active Language</div>
+  </div>
+  <div class="lgrid">
+    <div class="lc act" onclick="toast('Santhali is active','s')"><span class="ls">ᱥᱟᱱᱛᱟᱞᱤ</span><div class="ln">Santhali</div><div class="lsb" data-ui="language_family">Austroasiatic · Munda</div><span class="lst lsr" data-ui="active_badge">✓ Active</span></div>
+    <div class="lc dis" onclick="toast('Mundari module loading soon','i')"><span class="ls">ᱢᱩᱸᱫᱟᱲᱤ</span><div class="ln">Mundari</div><div class="lsb" data-ui="language_family">Austroasiatic · Munda</div><span class="lst lso" data-ui="coming_soon">Coming Soon</span></div>
+    <div class="lc dis" onclick="toast('Ho module loading soon','i')"><span class="ls">ᱦᱚ ᱥᱟᱶᱛᱟ</span><div class="ln">Ho</div><div class="lsb" data-ui="language_family">Austroasiatic · Munda</div><span class="lst lso" data-ui="coming_soon">Coming Soon</span></div>
+  </div>
+  
+  <!-- Premium Stats Bar matching LinguaVerse footer -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-icon">📖</div>
+      <div class="stat-info">
+        <div class="stat-num">120+</div>
+        <div class="stat-lbl" data-ui="stats_phrases">Phrases</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">🎓</div>
+      <div class="stat-info">
+        <div class="stat-num">6</div>
+        <div class="stat-lbl" data-ui="stats_lessons">Lessons</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">✍️</div>
+      <div class="stat-info">
+        <div class="stat-num">3</div>
+        <div class="stat-lbl" data-ui="stats_scripts">Scripts</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-info">
+        <div class="stat-num">100%</div>
+        <div class="stat-lbl" data-ui="stats_offline">Offline Ready</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TRANSLATOR ═══ -->
+<div id="page-translator" class="page pp">
+  <div class="sh mb20">🎙️ Real-Time Translator</div>
+  <div class="tbox">
+    <div class="tpan">
+      <div class="tlb" data-ui="input_label">Input <span class="ltag lt-h">Hindi</span></div>
+      <textarea class="tin" id="t-in" placeholder="हिंदी में लिखें या माइक बटन दबाएं..." data-ui="placeholder_input" rows="5"></textarea>
+      <div class="tft" style="padding:0;border:none;margin-top:auto">
+        <button class="mic m-i" id="mic-btn" title="Click to speak in Hindi">🎙️</button>
+        <button class="btn bg2 bsm" id="clr-btn" data-ui="btn_clear">✕ Clear</button>
+        <button class="btn bp bsm" id="tr-btn" data-ui="btn_translate">Translate →</button>
+        <span class="mut" style="font-size:12px;margin-left:auto" id="ch-ct">0 chars</span>
+      </div>
+    </div>
+    <div class="tmid"><button class="swp" id="swp-btn" title="Swap Languages">⇄</button></div>
+    <div class="tpan">
+      <div class="tlb" data-ui="output_label">Output <span class="ltag lt-s">Santhali</span></div>
+      <div class="tout">
+        <div class="om ol" id="o-ol" style="color:var(--text3);font-size:18px">Translation will appear here...</div>
+        <div class="od" id="o-dv"></div>
+        <div class="or" id="o-ro"></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:auto">
+        <button class="btn bgr bsm" id="tts-btn" data-ui="btn_play" disabled>🔊 Play Audio</button>
+        <button class="btn bg2 bsm" id="cpy-btn" data-ui="btn_copy" disabled>📋 Copy</button>
+        <span id="cf-el" style="font-size:11px;margin-left:auto"></span>
+      </div>
+    </div>
+  </div>
+  <div class="pipe">
+    <div class="ps pi" id="ps-stt"><div class="dot"></div>STT (Speech→Text)</div>
+    <div class="con"></div>
+    <div class="ps pi" id="ps-mt"><div class="dot"></div>MT (Hindi→Santhali)</div>
+    <div class="con"></div>
+    <div class="ps pi" id="ps-tts"><div class="dot"></div>TTS (Text→Speech)</div>
+    <div class="pt" id="pt">Ready</div>
+  </div>
+  <div class="sh" style="margin-top:20px" data-ui="quick_phrases_title">Quick Phrases</div>
+  <div class="qph" id="qph"></div>
+</div>
+
+<!-- ═══ PHRASEBOOK ═══ -->
+<div id="page-phrasebook" class="page pp">
+  <div class="sh mb16">📖 Offline Phrasebook</div>
+  <div class="srch"><span class="si">🔍</span><input type="search" class="sinp" id="pb-srch" placeholder="Search in Hindi, Ol Chiki or English..." data-ui="search_placeholder"/></div>
+  <div class="cats" id="pb-cats"></div>
+  <div class="pgrid" id="pb-grid"></div>
+</div>
+
+<!-- ═══ BILINGUAL QUEST (GAME) ═══ -->
+<div id="page-worksheets" class="page pp">
+  <div class="game-hdr" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+    <div class="sh" style="margin-bottom:0" data-ui="game_title">🎮 Bilingual Quest (खेल-खेल में)</div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="sbox" style="padding:6px 14px;border-radius:10px;background:rgba(124,58,237,0.04);border:1px solid rgba(124,58,237,0.1)">
+        <span style="font-size:11px;color:var(--text2);text-transform:uppercase;display:block;line-height:1.2" data-ui="game_score">Score</span>
+        <div id="game-score" style="font-size:18px;font-weight:800;color:var(--amber)">0</div>
+      </div>
+      <div class="sbox" style="padding:6px 14px;border-radius:10px;background:rgba(124,58,237,0.04);border:1px solid rgba(124,58,237,0.1)">
+        <span style="font-size:11px;color:var(--text2);text-transform:uppercase;display:block;line-height:1.2" data-ui="game_streak">Streak</span>
+        <div id="game-streak" style="font-size:18px;font-weight:800;color:var(--green-lt)">0 🔥</div>
+      </div>
+      <div class="sbox" style="padding:6px 14px;border-radius:10px;background:rgba(124,58,237,0.04);border:1px solid rgba(124,58,237,0.1)">
+        <span style="font-size:11px;color:var(--text2);text-transform:uppercase;display:block;line-height:1.2" data-ui="game_best">Best</span>
+        <div id="game-high" style="font-size:18px;font-weight:800;color:#ff7b6b">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cats" id="game-cats" style="margin-bottom:20px;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px">
+    <!-- Category chips loaded dynamically -->
+  </div>
+
+  <div style="display:flex;justify-content:center;perspective:1000px">
+    <div class="card" id="game-card" style="width:100%;max-width:560px;padding:28px;text-align:center;position:relative;overflow:hidden">
+      <!-- Confetti container -->
+      <div id="game-confetti" style="position:absolute;inset:0;pointer-events:none;z-index:2"></div>
+      
+      <div id="game-cat-badge" style="display:inline-block;padding:4px 12px;background:rgba(244,185,66,0.15);border:1px solid rgba(244,185,66,0.3);border-radius:20px;font-size:11px;font-weight:700;color:var(--amber);margin-bottom:18px;text-transform:uppercase">GREETINGS</div>
+      
+      <div id="game-visual" style="font-size:52px;margin-bottom:14px;transition:transform 0.3s">🙏</div>
+      <div id="game-q-text" style="font-size:26px;font-weight:800;color:#fff;margin-bottom:4px">नमस्ते</div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:24px" data-ui="game_instructions">Translate this word to Santhali</div>
+      
+      <!-- Audio hint button -->
+      <button class="btn bg2 bsm" id="game-hint-btn" style="margin-bottom:24px;gap:6px;display:inline-flex;margin-left:auto;margin-right:auto" data-ui="game_listen">🔊 Listen Pronunciation Hint</button>
+      
+      <div class="game-options" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px">
+        <button class="btn bg2 game-opt" data-idx="0" style="padding:14px;justify-content:center;border-radius:12px;font-size:16px">Option A</button>
+        <button class="btn bg2 game-opt" data-idx="1" style="padding:14px;justify-content:center;border-radius:12px;font-size:16px">Option B</button>
+        <button class="btn bg2 game-opt" data-idx="2" style="padding:14px;justify-content:center;border-radius:12px;font-size:16px">Option C</button>
+        <button class="btn bg2 game-opt" data-idx="3" style="padding:14px;justify-content:center;border-radius:12px;font-size:16px">Option D</button>
+      </div>
+      
+      <div id="game-feedback" style="min-height:36px;font-size:15px;font-weight:700;margin-bottom:18px;transition:opacity 0.2s"></div>
+      
+      <button class="btn bp blg" id="game-next-btn" style="display:none;width:100%;justify-content:center;animation:pulse-g 1.5s infinite" data-ui="game_next">Next Question →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LESSONS ═══ -->
+<div id="page-lessons" class="page pp">
+  <div class="sh mb20" id="les-hdr">🎓 FLN Lesson Library</div>
+  <div id="les-list"><div class="lgrd" id="les-grid"></div></div>
+  <div id="les-det" class="det-view"></div>
+</div>
+
+<!-- ═══ CONTRIBUTE ═══ -->
+<div id="page-contribute" class="page pp">
+  <div class="sh mb20">🤝 Teach the App — Contribute Local Words</div>
+  <div class="cl">
+    <div class="ra">
+      <div><div class="ol mb4" style="font-size:22px;font-weight:800;color:#fff">ᱟᱢᱟᱜ ᱢᱩᱦᱩᱨᱤ ᱠᱟᱦᱟᱣᱟ</div><div style="font-size:15px;color:var(--text2)">Record a Word in Your Local Dialect</div></div>
+      <p style="font-size:14px;color:var(--text2);text-align:center;max-width:420px;line-height:1.7">Type the Hindi phrase, then press the microphone to record it in your local Santhali dialect. Your contribution helps improve the model for your community.</p>
+      <input type="text" class="cinp" id="c-in" placeholder="हिंदी शब्द/वाक्य टाइप करें..."/>
+      <button class="bmic" id="bmic" title="Record Audio">🎙️</button>
+      <div id="r-sts" style="font-size:14px;color:var(--text3)">Press mic to record</div>
+      <div style="display:flex;gap:12px">
+        <button class="btn bgr" id="sav-btn" disabled>💾 Save</button>
+        <button class="btn bg2" id="prv-btn" disabled>▶️ Preview</button>
+      </div>
+    </div>
+    <div>
+      <div class="cc">
+        <div class="cn" id="c-num">0</div>
+        <div style="font-size:14px;color:var(--text2);margin:6px 0 4px">Words Contributed</div>
+        <div style="font-size:12px;color:var(--text3);margin-bottom:14px">Community total: <strong style="color:var(--amber)">847</strong> recordings</div>
+        <div class="pb2"><div class="pf" id="c-bar" style="width:0%"></div></div>
+        <div style="font-size:11px;color:var(--text3);margin-top:6px">Goal: 50 contributions 🏅</div>
+      </div>
+      <div class="card" style="padding:18px">
+        <div style="font-size:12px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px">Recent Contributions</div>
+        <div id="rec-list">
+          <div class="ci"><div class="cav">👩</div><div>Anita Murmu recorded <strong>"बाज़ार"</strong> → <span class="ol amb">ᱦᱟᱴ</span></div></div>
+          <div class="ci"><div class="cav">👨</div><div>Suresh Hansda recorded <strong>"खेत"</strong> → <span class="ol amb">ᱵᱟᱭᱦᱟᱨ</span></div></div>
+          <div class="ci"><div class="cav">👩</div><div>Kavita Soren recorded <strong>"नदी"</strong> → <span class="ol amb">ᱫᱟ</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DASHBOARD ═══ -->
+<div id="page-dashboard" class="page pp">
+  <div class="fb mb20">
+    <div class="sh" style="margin-bottom:0">📊 Teacher Dashboard</div>
+    <div style="font-size:13px;color:var(--text3)" id="d-date"></div>
+  </div>
+  <div class="dgrd mb24">
+    <div class="ds da"><div class="dic">🎙️</div><div class="dnu" id="d-tr">0</div><div class="dlb">Phrases Translated</div><div class="ddt">↑ Active</div></div>
+    <div class="ds dg"><div class="dic">📖</div><div class="dnu" id="d-pb">0</div><div class="dlb">Phrasebook Plays</div><div class="ddt">↑ Today</div></div>
+    <div class="ds dr"><div class="dic">📋</div><div class="dnu" id="d-ws">0</div><div class="dlb">Worksheets Made</div><div class="ddt">↑ This week</div></div>
+    <div class="ds db"><div class="dic">🤝</div><div class="dnu" id="d-ct">0</div><div class="dlb">Contributions</div><div class="ddt">Community</div></div>
+  </div>
+  <div class="dlo">
+    <div class="card">
+      <div class="cH">Topic Confidence<span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--text3);font-size:11px">Based on usage</span></div>
+      <div class="cB">
+        <div class="pri"><div class="prh"><div class="prt">🙏 Greetings</div><div class="prp" id="pp-gr">0%</div></div><div class="prbg"><div class="prfi" id="pf-gr" style="width:0%"></div></div></div>
+        <div class="pri"><div class="prh"><div class="prt">🔢 Numbers</div><div class="prp" id="pp-nu">0%</div></div><div class="prbg"><div class="prfi" id="pf-nu" style="width:0%"></div></div></div>
+        <div class="pri"><div class="prh"><div class="prt">🎨 Colors</div><div class="prp" id="pp-co">0%</div></div><div class="prbg"><div class="prfi" id="pf-co" style="width:0%"></div></div></div>
+        <div class="pri"><div class="prh"><div class="prt">🏫 Classroom</div><div class="prp" id="pp-cl">0%</div></div><div class="prbg"><div class="prfi" id="pf-cl" style="width:0%"></div></div></div>
+        <div class="pri"><div class="prh"><div class="prt">🐄 Animals</div><div class="prp" id="pp-an">0%</div></div><div class="prbg"><div class="prfi" id="pf-an" style="width:0%"></div></div></div>
+        <div class="pri"><div class="prh"><div class="prt">🧍 Body Parts</div><div class="prp" id="pp-bo">0%</div></div><div class="prbg"><div class="prfi" id="pf-bo" style="width:0%"></div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cH">Recent Activity<button class="btn bg2 bsm no-print" id="clr-h" style="text-transform:none;letter-spacing:0">Clear</button></div>
+      <div class="cB"><div id="act-list"><div style="color:var(--text3);font-size:14px;text-align:center;padding:20px">No activity yet. Start translating!</div></div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+<div id="toasts"></div>
+
+<script>
+// ════════════════════════════════════════════
+// DATA DICTIONARY (Offline Fallbacks)
+// ════════════════════════════════════════════
+const PH={
+  greetings:{label:'अभिवादन | Greetings',icon:'🙏',phrases:[
+    {h:'नमस्ते',o:'ᱡᱚᱦᱟᱨ',d:'जोहार',r:'Hello / Greetings',a:'jo-haar'},
+    {h:'सुप्रभात',o:'ᱡᱚᱦᱟᱨ ᱥᱟᱶᱛᱟ',d:'जोहार साओता',r:'Good morning',a:'jo-haar sao-ta'},
+    {h:'धन्यवाद',o:'ᱥᱮᱴᱮᱧ ᱟᱠᱟᱱ',d:'सेटेञ आकान',r:'Thank you',a:'se-teng a-kaan'},
+    {h:'हाँ',o:'ᱦᱟ',d:'हा',r:'Yes',a:'haa'},
+    {h:'नहीं',o:'ᱵᱟ',d:'बा',r:'No',a:'baa'},
+    {h:'कृपया',o:'ᱟᱵᱚ',d:'अबो',r:'Please',a:'a-bo'},
+    {h:'माफ़ करें',o:'ᱢᱟᱯ ᱮᱢ',d:'माप एम',r:'Sorry',a:'maph em'},
+    {h:'अलविदा',o:'ᱡᱚᱦᱟᱨ ᱜᱮ',d:'जोहार गे',r:'Goodbye',a:'jo-haar ge'},
+    {h:'आप कैसे हैं?',o:'ᱟᱢ ᱠᱮᱴᱮ ᱛᱷᱮ?',d:'आम केटे थे?',r:'How are you?',a:'aam ke-te the'},
+    {h:'मैं ठीक हूँ',o:'ᱤᱧ ᱜᱟᱴᱮ ᱛᱷᱟᱜᱟ',d:'इञ गाटे थागा',r:'I am fine',a:'ing ga-te tha-ga'},
+    {h:'आपका नाम क्या है?',o:'ᱟᱢᱟᱜ ᱱᱟᱢ ᱠᱟᱱᱟ?',d:'आमाग नाम काना?',r:'What is your name?',a:'a-maag naam kaa-na'},
+    {h:'मेरा नाम ... है',o:'ᱤᱧᱟᱜ ᱱᱟᱢ ... ᱠᱟᱱᱟ',d:'इञाग नाम ... काना',r:'My name is ...',a:'in-gaag naam kaa-na'}
+  ]},
+  classroom:{label:'कक्षा निर्देश | Classroom',icon:'🏫',phrases:[
+    {h:'बैठो',o:'ᱵᱮᱥ ᱡᱚᱢ',d:'बेस जोम',r:'Sit down',a:'bes jom'},
+    {h:'खड़े हो जाओ',o:'ᱩᱰᱟᱹ',d:'उड़ा',r:'Stand up',a:'u-daa'},
+    {h:'चुप रहो',o:'ᱪᱩᱯ ᱨᱟᱦᱚ',d:'चुप राहो',r:'Keep quiet',a:'chup raa-ho'},
+    {h:'देखो',o:'ᱫᱤᱥᱟ',d:'दिसा',r:'Look',a:'di-sa'},
+    {h:'सुनो',o:'ᱦᱩᱭ',d:'हुइ',r:'Listen',a:'hu-i'},
+    {h:'पढ़ो',o:'ᱯᱚᱲᱦᱟᱣ',d:'पोड़हाव',r:'Read',a:'por-haav'},
+    {h:'लिखो',o:'ᱞᱤᱠᱷᱚ',d:'लिखो',r:'Write',a:'li-kho'},
+    {h:'दोहराओ',o:'ᱛᱮᱨᱮᱧ',d:'तेरेञ',r:'Repeat',a:'te-reng'},
+    {h:'शाबाश!',o:'ᱥᱟᱵᱟᱥ!',d:'साबास!',r:'Well done!',a:'sa-baas'},
+    {h:'किताब खोलो',o:'ᱯᱩᱛᱷᱤ ᱦᱩᱜᱽ',d:'पुथी हुग्',r:'Open book',a:'pu-thi hug'},
+    {h:'किताब बंद करो',o:'ᱯᱩᱛᱷᱤ ᱵᱚᱱᱫ',d:'पुथी बोन्द',r:'Close book',a:'pu-thi bond'},
+    {h:'यहाँ आओ',o:'ᱤᱴᱟᱶ ᱩᱞ',d:'इटाव उल',r:'Come here',a:'i-taav ul'},
+    {h:'वहाँ जाओ',o:'ᱚᱴᱟᱶ ᱦᱚᱞ',d:'ओटाव होल',r:'Go there',a:'o-taav hol'},
+    {h:'प्रश्न पूछो',o:'ᱢᱟᱦᱟᱸᱛᱤ ᱫᱟᱲ',d:'माहाँती दार',r:'Ask question',a:'maa-haan-ti daa-r'},
+    {h:'बहुत अच्छा!',o:'ᱵᱟᱦᱟ ᱜᱟᱴᱮ!',d:'बाहा गाटे!',r:'Very good!',a:'baa-ha gaa-te'}
+  ]}
+};
+
+const LESSONS=[
+  {id:'l1',title:'परिचय — नमस्ते कहना',sant:'ᱡᱚᱦᱟᱨ ᱠᱟᱦᱟᱣᱟ',level:'Balvatika',icon:'🙏',dur:'20 min',skill:'Oral Language',obj:'बच्चे पारंपरिक सांताली अभिवादन "जोहार" सीखेंगे।',assessment:'क्या बच्चा स्वतंत्र रूप से जोहार कहकर परिचय कर सकता है?',vocab:[{h:'नमस्ते',o:'ᱡᱚᱦᱟᱨ',r:'Hello / Greetings'},{h:'नाम',o:'ᱱᱟᱢ',r:'Name'},{h:'मैं',o:'ᱤᱧ',r:'I / Me'},{h:'आप',o:'ᱟᱢ',r:'You'}],acts:[{n:1,ic:'👋',ty:'Teacher Action',hi:'सभी बच्चों को जोहार कहकर अभिवादन करें।',sa:'ᱥᱟᱵ ᱦᱚᱯᱚᱱᱠᱚ ᱡᱚᱦᱟᱨ ᱞᱮᱠᱟᱛे᱾'},{n:2,ic:'🗣️',ty:'Student Activity',hi:'बच्चों को अपना नाम बोलने को कहें।',sa:'ᱦᱚᱯᱚᱱᱠᱚ ᱮᱢᱟᱜ ᱱᱟᱢ ᱮᱢ ᱢᱮ᱾'},{n:3,ic:'🎵',ty:'Group Song',hi:'जोहार गाना मिलकर गाएं।',sa:'ᱡᱚᱦᱟᱨ ᱟᱞᱚᱜ ᱞᱮ᱾'},{n:4,ic:'👫',ty:'Pair Work',hi:'जोड़ों में एक-दूसरे का नाम पूछें।',sa:'ᱡᱚᱲ ᱨᱮ ᱱᱟᱢ ᱫᱟᱲ ᱮᱢ᱾'}]}
+];
+
+// ════════════════════════════════════════════
+// STATE & APP CONTROLLER
+// ════════════════════════════════════════════
+const PAGES={
+  home:      {id:'page-home',      title:'🏠 Fluenta AI Home',   crumb:'Dashboard Overview'},
+  translator:{id:'page-translator',title:'🎙️ Translator',    crumb:'Hindi ↔ Santhali Real-Time'},
+  phrasebook:{id:'page-phrasebook',title:'📖 Phrasebook',    crumb:'Offline Classroom Phrases'},
+  worksheets:{id:'page-worksheets',title:'🎮 Bilingual Quest',crumb:'Bilingual Pedagogy & Game-based Learning'},
+  lessons:   {id:'page-lessons',   title:'🎓 Lessons',       crumb:'NIPUN Bharat Aligned Lessons'},
+  contribute:{id:'page-contribute',title:'🤝 Contribute',    crumb:'Teach the App — Community Data'},
+  dashboard: {id:'page-dashboard', title:'📊 Dashboard',     crumb:'Teacher Progress & Analytics'},
+};
+
+const S={
+  page:'home',
+  script:localStorage.getItem('va_sc')||'olchiki',
+  hc:localStorage.getItem('va_hc')==='true',
+  lt:localStorage.getItem('va_lt')==='true',
+  inited:new Set(),
+  stats:JSON.parse(localStorage.getItem('va_st')||'{"tr":0,"pb":0,"ws":0,"ct":0,"tp":{"greetings":0,"numbers":0,"colors":0,"classroom":0,"animals":0,"body_parts":0},"acts":[]}')
+};
+
+// ════════════════════════════════════════════
+// TOAST NOTIFICATIONS
+// ════════════════════════════════════════════
+function toast(msg,type='i'){
+  const c=document.getElementById('toasts');
+  if(!c)return;
+  const t=document.createElement('div');
+  const m={s:'ts',i:'ti2',e:'te'}, ic={s:'✅',i:'ℹ️',e:'❌'};
+  t.className='toast '+(m[type]||'ti2');
+  t.innerHTML=`<span>${ic[type]||'ℹ️'}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(()=>{
+    t.style.cssText='opacity:0;transform:translateX(20px);transition:all .3s';
+    setTimeout(()=>t.remove(),300);
+  },3200);
+}
+
+// ════════════════════════════════════════════
+// STATS & USAGE TRACKING
+// ════════════════════════════════════════════
+function saveSt(){localStorage.setItem('va_st',JSON.stringify(S.stats));}
+function rec(type,data={}){
+  const st=S.stats;
+  if(type==='tr'){st.tr++;bump(data.cat);}
+  else if(type==='pb'){st.pb++;bump(data.cat);}
+  else if(type==='ws'){st.ws++;bump(data.topic);}
+  else if(type==='ct'){st.ct++;}
+  const now=new Date(),ts=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  const ico={tr:'🎙️',pb:'📖',ws:'📋',ct:'🤝',ls:'🎓'};
+  const cls={tr:'aa',pb:'ag',ws:'ar',ct:'ag',ls:'ag'};
+  let desc='';
+  if(type==='tr'&&data.hindi) desc=`Translated "<strong>${data.hindi}</strong>" → <span style="font-family:var(--ol);color:var(--amber)">${data.olchiki||'...'}</span>`;
+  else if(type==='pb'&&data.hindi) desc=`Played phrase: <strong>${data.hindi}</strong>`;
+  else if(type==='ws') desc=`Generated worksheet: <strong>${data.topic||''}</strong>`;
+  else if(type==='ct'&&data.hindi) desc=`Contributed word: <strong>${data.hindi}</strong>`;
+  else if(type==='ls'&&data.title) desc=`Opened lesson: <strong>${data.title}</strong>`;
+  else desc=`Used <strong>${type}</strong> module`;
+  st.acts.unshift({icon:ico[type]||'📌',cls:cls[type]||'aa',desc,time:ts});
+  if(st.acts.length>20)st.acts.pop();
+  saveSt();
+  if(S.page==='dashboard')rdash();
+}
+function bump(t){if(t&&S.stats.tp[t]!==undefined)S.stats.tp[t]++;}
+
+const UI_LANGS = {
+  olchiki: {
+    home: "ᱚᱲᱟᱜ",
+    translator: "ᱛᱚᱨᱡᱚᱢᱟ",
+    phrasebook: "ᱯᱟᱹᱨᱥᱤ ᱯᱩᱛᱷᱤ",
+    worksheets: "ᱫᱩᱞᱟᱹᱲ ᱠᱷᱮᱞᱚᱸᱰ",
+    lessons: "ᱯᱟᱴᱷᱠᱚ",
+    contribute: "ᱜᱚᱲᱚ",
+    dashboard: "ᱰᱮᱥᱵᱳᱨᱰ",
+    
+    app_title: "ᱯᱷᱞᱩᱭᱮᱱᱴᱟ AI",
+    app_subtitle: "ᱥᱮᱪᱮᱫ ᱟᱨ ᱛᱚᱨᱡᱚᱢᱟ ᱴᱩᱞ",
+    
+    hero_tag: "✨ AI ᱛᱚᱨᱡᱚᱢᱟ ᱟᱨ ᱥᱮᱪᱮᱫ",
+    hero_title: "AI-Powered <span>ᱥᱮᱪᱮᱫ</span> ᱴᱩᱞ",
+    hero_ol: "ᱟᱭ ᱮᱜᱮ ᱯᱚᱲᱦᱟᱣ ᱥᱮᱨᱢᱟ",
+    hero_desc: "ᱟᱥᱲᱟ ᱨᱮ ᱯᱟᱹᱨᱥᱤ ᱜᱚᱲᱚ — ᱦᱤᱱᱫᱤ ᱟᱨ ᱥᱟᱱᱛᱟᱞᱤ ᱛᱚᱨᱡᱚᱢᱟ, ᱞᱮᱥᱚᱱ ᱟᱨ ᱠᱷᱮᱞᱚᱸᱰ᱾",
+    start_translating: "🎙️ ᱛᱚᱨᱡᱚᱢᱟ ᱮᱦᱚᱵᱽ ᱢᱮ",
+    view_lessons: "ᱯᱟᱴᱷᱠᱚ ᱧᱮᱞ ᱢᱮ →",
+    
+    stats_phrases: "ᱯᱷᱨᱮᱡᱽ ᱠᱚ",
+    stats_lessons: "ᱯᱟᱴᱷ ᱠᱚ",
+    stats_scripts: "ᱞᱤᱯᱤ ᱠᱚ",
+    stats_offline: "ᱚᱯᱷᱞᱟᱭᱤᱱ ᱨᱮᱰᱤ",
+    
+    quick_access_title: "ᱞᱚᱜᱚᱱ ᱥᱮᱴᱮᱨᱚᱜ",
+    tile_translator_sub: "ᱦᱤᱱᱫᱤ ↔ ᱥᱟᱱᱛᱟᱞᱤ ᱟᱲᱟᱝ",
+    tile_phrasebook_sub: "᱑᱒᱐+ ᱠᱞᱟᱥᱨᱩᱢ ᱯᱷᱨᱮᱡᱽ",
+    tile_quest_sub: "ᱛᱚᱨᱡᱚᱢᱟ ᱠᱷᱮᱞᱚᱸᱰ",
+    tile_lessons_sub: "ᱱᱤᱯᱩᱱ ᱵᱷᱟᱨᱚᱛ ᱥᱮᱪᱮᱫ",
+    tile_contribute_sub: "ᱥᱮᱪᱮᱫ ᱜᱚᱲᱚ",
+    tile_dashboard_sub: "ᱥᱮᱪᱮᱫᱤᱭᱟᱹ ᱯᱨᱚᱜᱨᱮᱥ",
+    
+    active_language_title: "ᱥᱮᱞᱮᱫ ᱯᱟᱹᱨᱥᱤ",
+    language_family: "ᱚᱥᱴᱨᱳ-ᱮᱥᱤᱭᱟᱴᱤᱠ · ᱢᱩᱱᱰᱟ",
+    coming_soon: "ᱞᱚᱜᱚᱱ ᱦᱤᱡᱩᱜ ᱠᱟᱱᱟ",
+    active_badge: "✓ ᱥᱮᱞᱮᱫ ᱢᱮᱱᱟᱜᱼᱟ",
+    
+    input_label: "ᱤᱱᱯᱩᱴ (ᱦᱤᱱᱫᱤ)",
+    output_label: "ᱟᱣᱩᱴᱯᱩᱴ (ᱥᱟᱱᱛᱟᱞᱤ)",
+    placeholder_input: "ᱦᱤᱱᱫᱤ ᱛᱮ ᱚᱞ ᱢᱮ ᱟᱨᱵᱟᱝ ᱢᱟᱭᱤᱠ ᱴᱤᱯᱟᱹᱣ ᱢᱮ...",
+    btn_clear: "✕ ᱥᱟᱯᱷᱟ",
+    btn_translate: "ᱛᱚᱨᱡᱚᱢᱟ →",
+    btn_play: "🔊 ᱟᱲᱟᱝ ᱟᱸᱡᱚᱢ",
+    btn_copy: "📋 ᱠᱚᱯᱤ",
+    quick_phrases_title: "ᱞᱚᱜᱚᱱ ᱯᱷᱨᱮᱡᱽ ᱠᱚ",
+    
+    search_placeholder: "ᱦᱤᱱᱫᱤ, ᱚᱞ ᱪᱤᱠᱤ ᱟᱨᱵᱟᱝ ᱤᱝᱞᱤᱥ ᱛᱮ ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ...",
+    
+    game_title: "🎮 ᱵᱤᱞᱤᱝᱜᱩᱣᱟᱞ ᱠᱩᱭᱤᱡᱽ",
+    game_score: "ᱥᱠᱳᱨ",
+    game_streak: "ᱥᱴᱨᱤᱠ",
+    game_best: "ᱥᱚᱨᱮᱥ ᱥᱠᱳᱨ",
+    game_instructions: "ᱱᱚᱶᱟ ᱟᱹᱲᱟᱹ ᱥᱟᱱᱛᱟᱞᱤ ᱛᱮ ᱛᱚᱨᱡᱚᱢᱟᱭ ᱢᱮ",
+    game_listen: "🔊 ᱟᱲᱟᱝ ᱟᱸᱡᱚᱢ ᱢᱮ",
+    game_next: "ᱫᱚᱥᱟᱨ ᱠᱩᱠᱞᱤ →"
+  },
+  devanagari: {
+    home: "होम",
+    translator: "अनुवादक",
+    phrasebook: "शब्दकोश",
+    worksheets: "द्विभाषी खेल",
+    lessons: "पाठ पुस्तकालय",
+    contribute: "योगदान",
+    dashboard: "डैशबोर्ड",
+    
+    app_title: "फ्लुएंटा AI",
+    app_subtitle: "शिक्षा एवं अनुवाद टूल",
+    
+    hero_tag: "✨ AI अनुवाद एवं शिक्षा",
+    hero_title: "AI-Powered <span>शिक्षा</span> टूल",
+    hero_ol: "आय एगे पोड़हाव सेरमा",
+    hero_desc: "स्कूलों में भाषा की दूरी मिटाना — हिंदी और संथाली अनुवाद, पाठ और खेल-खेल में शिक्षा।",
+    start_translating: "🎙️ अनुवाद शुरू करें",
+    view_lessons: "पाठ देखें →",
+    
+    stats_phrases: "वाक्यांश",
+    stats_lessons: "पाठ",
+    stats_scripts: "लिपियाँ",
+    stats_offline: "ऑफ़लाइन तैयार",
+    
+    quick_access_title: "त्वरित पहुंच",
+    tile_translator_sub: "हिंदी ↔ संथाली आवाज़",
+    tile_phrasebook_sub: "120+ कक्षा वाक्यांश",
+    tile_quest_sub: "अनुवाद चुनौती खेलें",
+    tile_lessons_sub: "निपुण भारत संरेखित",
+    tile_contribute_sub: "ऐप को सिखाएं",
+    tile_dashboard_sub: "शिक्षक की प्रगति",
+    
+    active_language_title: "सक्रिय भाषा",
+    language_family: "ऑस्ट्रो-एशियाटिक · मुंडा",
+    coming_soon: "जल्द आ रहा है",
+    active_badge: "✓ सक्रिय",
+    
+    input_label: "इनपुट (हिंदी)",
+    output_label: "आउटपुट (संथाली)",
+    placeholder_input: "हिंदी में लिखें या माइक बटन दबाएं...",
+    btn_clear: "✕ साफ करें",
+    btn_translate: "अनुवाद →",
+    btn_play: "🔊 ऑडियो चलाएं",
+    btn_copy: "📋 कॉपी करें",
+    quick_phrases_title: "त्वरित वाक्यांश",
+    
+    search_placeholder: "हिंदी, देवनागरी या अंग्रेजी में खोजें...",
+    
+    game_title: "🎮 द्विभाषी खेल (खेल-खेल में)",
+    game_score: "स्कोर",
+    game_streak: "लगातार सही",
+    game_best: "उच्चतम स्कोर",
+    game_instructions: "इस शब्द का संथाली में अनुवाद करें",
+    game_listen: "🔊 उच्चारण सुनें",
+    game_next: "अगला प्रश्न →"
+  },
+  roman: {
+    home: "Home",
+    translator: "Translator",
+    phrasebook: "Phrasebook",
+    worksheets: "Bilingual Quest",
+    lessons: "Lessons",
+    contribute: "Contribute",
+    dashboard: "Dashboard",
+    
+    app_title: "Fluenta AI",
+    app_subtitle: "Pedagogy & Translation",
+    
+    hero_tag: "✨ AI Fluenta Translation & Learning",
+    hero_title: "AI-Powered <span>Fluenta</span><br/>Pedagogy Tool",
+    hero_ol: "AI-Powered Pedagogy",
+    hero_desc: "Bridging the language gap in tribal classrooms — real-time Hindi↔Santhali translation, FLN-aligned worksheets, and offline-first voice tools for Santhali, Mundari & Ho communities.",
+    start_translating: "🎙️ Start Translating",
+    view_lessons: "View Lessons →",
+    
+    stats_phrases: "Phrases",
+    stats_lessons: "Lessons",
+    stats_scripts: "Scripts",
+    stats_offline: "Offline Ready",
+    
+    quick_access_title: "Quick Access",
+    tile_translator_sub: "Hindi ↔ Santhali voice",
+    tile_phrasebook_sub: "120+ classroom phrases",
+    tile_quest_sub: "Play translation challenge",
+    tile_lessons_sub: "NIPUN Bharat aligned",
+    tile_contribute_sub: "Teach the App",
+    tile_dashboard_sub: "Teacher progress",
+    
+    active_language_title: "Active Language",
+    language_family: "Austroasiatic · Munda",
+    coming_soon: "Coming Soon",
+    active_badge: "✓ Active",
+    
+    input_label: "Input Hindi",
+    output_label: "Output Santhali",
+    placeholder_input: "Type in Hindi or click mic to speak...",
+    btn_clear: "✕ Clear",
+    btn_translate: "Translate →",
+    btn_play: "🔊 Play Audio",
+    btn_copy: "📋 Copy",
+    quick_phrases_title: "Quick Phrases",
+    
+    search_placeholder: "Search in Hindi, Ol Chiki or English...",
+    
+    game_title: "🎮 Bilingual Quest (Play & Learn)",
+    game_score: "Score",
+    game_streak: "Streak",
+    game_best: "High Score",
+    game_instructions: "Translate this word to Santhali",
+    game_listen: "🔊 Listen Pronunciation Hint",
+    game_next: "Next Question →"
+  }
+};
+
+const PAGE_TRANSLATIONS = {
+  olchiki: {
+    home_title: "🏠 ᱯᱷᱞᱩᱭᱮᱱᱴᱟ AI ᱚᱲᱟᱜ",
+    home_crumb: "ᱰᱮᱥᱵᱳᱨᱰ ᱧᱮᱞᱧᱟᱢ",
+    translator_title: "🎙️ ᱛᱚᱨᱡᱚᱢᱟ ᱴᱩᱞ",
+    translator_crumb: "ᱦᱤᱱᱫᱤ ↔ ᱥᱟᱱᱛᱟᱞᱤ ᱥᱟᱲᱮ",
+    phrasebook_title: "📖 ᱯᱷᱨᱮᱡᱽᱵᱩᱠ",
+    phrasebook_crumb: "ᱚᱯᱷᱞᱟᱭᱤᱱ ᱠᱞᱟᱥᱨᱩᱢ ᱯᱷᱨᱮᱡᱽ ᱠᱚ",
+    worksheets_title: "🎮 ᱵᱤᱞᱤᱝᱜᱩᱣᱟᱞ ᱠᱩᱭᱤᱡᱽ",
+    worksheets_crumb: "ᱠᱷᱮᱞᱚᱸᱰ ᱟᱨ ᱥᱮᱪᱮᱫ",
+    lessons_title: "🎓 ᱯᱟᱴᱷ ᱞᱟᱭᱵᱨᱮᱨᱤ",
+    lessons_crumb: "ᱱᱤᱯᱩᱱ ᱵᱷᱟᱨᱚᱛ ᱞᱮᱥᱚᱱ ᱠᱚ",
+    contribute_title: "🤝 ᱜᱚᱲᱚ ᱮᱢ",
+    contribute_crumb: "ᱟᱯᱞᱤᱠᱮᱥᱚᱱ ᱥᱮᱪᱮᱫ ᱢᱮ",
+    dashboard_title: "📊 ᱰᱮᱥᱵᱳᱨᱰ",
+    dashboard_crumb: "ᱥᱮᱪᱮᱫᱤᱭᱟᱹ ᱯᱨᱚᱜᱨᱮᱥ"
+  },
+  devanagari: {
+    home_title: "🏠 फ्लुएंटा AI होम",
+    home_crumb: "डैशबोर्ड सिंहावलोकन",
+    translator_title: "🎙️ अनुवादक",
+    translator_crumb: "हिंदी ↔ संथाली रीयल-टाइम",
+    phrasebook_title: "📖 शब्दकोश",
+    phrasebook_crumb: "ऑफ़लाइन कक्षा वाक्यांश",
+    worksheets_title: "🎮 द्विभाषी खेल",
+    worksheets_crumb: "खेल-खेल में शिक्षा",
+    lessons_title: "🎓 पाठ पुस्तकालय",
+    lessons_crumb: "निपुण भारत संरेखित पाठ",
+    contribute_title: "🤝 योगदान करें",
+    contribute_crumb: "ऐप को सिखाएं - समुदाय डेटा",
+    dashboard_title: "📊 डैशबोर्ड",
+    dashboard_crumb: "शिक्षक प्रगति एवं विश्लेषण"
+  },
+  roman: {
+    home_title: "🏠 Fluenta AI Home",
+    home_crumb: "Dashboard Overview",
+    translator_title: "🎙️ Translator",
+    translator_crumb: "Hindi ↔ Santhali Real-Time",
+    phrasebook_title: "📖 Phrasebook",
+    phrasebook_crumb: "Offline Classroom Phrases",
+    worksheets_title: "🎮 Bilingual Quest",
+    worksheets_crumb: "Bilingual Pedagogy & Game-based Learning",
+    lessons_title: "🎓 Lessons",
+    lessons_crumb: "NIPUN Bharat Aligned Lessons",
+    contribute_title: "🤝 Contribute",
+    contribute_crumb: "Teach the App — Community Data",
+    dashboard_title: "📊 Dashboard",
+    dashboard_crumb: "Teacher Progress & Analytics"
+  }
+};
+
+function updateUILanguage(){
+  const lang = S.script;
+  const dict = UI_LANGS[lang] || UI_LANGS.roman;
+  document.querySelectorAll('[data-ui]').forEach(el => {
+    const key = el.dataset.ui;
+    const val = dict[key];
+    if (!val) return;
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      el.placeholder = val;
+    } else if (key === 'hero_title') {
+      el.innerHTML = val;
+    } else {
+      el.textContent = val;
+    }
+  });
+
+  // Update Page Headers & Crumb
+  const trans = PAGE_TRANSLATIONS[lang] || PAGE_TRANSLATIONS.roman;
+  const title = trans[S.page + '_title'];
+  const crumb = trans[S.page + '_crumb'];
+  if (title) document.getElementById('hdr-t').textContent = title;
+  if (crumb) document.getElementById('hdr-c').textContent = crumb;
+}
+
+// ════════════════════════════════════════════
+// ROUTER & NAVIGATION
+// ════════════════════════════════════════════
+function go(page,push=true){
+  if(!PAGES[page])return;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const target=document.getElementById(PAGES[page].id);
+  if(target)target.classList.add('active');
+  document.querySelectorAll('.nav-list a').forEach(a=>a.classList.toggle('active',a.id==='n-'+page));
+  
+  document.getElementById('hdr-t').textContent=PAGES[page].title;
+  document.getElementById('hdr-c').textContent=PAGES[page].crumb;
+  if(push)history.pushState({},'','#'+page);
+  
+  if(!S.inited.has(page)){boot(page);S.inited.add(page);}
+  else if(page==='dashboard')rdash();
+  S.page=page;
+  updateUILanguage();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+window.go=go;
+
+function boot(p){
+  if(p==='translator')initTr();
+  else if(p==='phrasebook')initPb();
+  else if(p==='worksheets')initWs();
+  else if(p==='lessons')initLes();
+  else if(p==='contribute')initC();
+  else if(p==='dashboard')initDash();
+}
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(a){
+    const pg=a.getAttribute('href').slice(1);
+    if(PAGES[pg]){
+      e.preventDefault();
+      go(pg);
+    }
+  }
+});
+window.addEventListener('popstate',()=>{
+  const p=location.hash.slice(1)||'home';
+  if(PAGES[p])go(p,false);
+});
+
+// ════════════════════════════════════════════
+// SCRIPT TOGGLE (Ol Chiki / Devanagari / Roman)
+// ════════════════════════════════════════════
+document.querySelectorAll('.sbtn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.sc===S.script);
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.sbtn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    S.script=b.dataset.sc;
+    localStorage.setItem('va_sc',S.script);
+    if(S.inited.has('phrasebook'))rpb(pbPhrases());
+    if(S.inited.has('translator')&&lastRes)renderTr(lastRes);
+    updateUILanguage();
+    const label = S.script==='olchiki'?'Ol Chiki (ᱚᱞ ᱪᱤᱠᱤ)':(S.script==='devanagari'?'Devanagari (देवनागरी)':'English');
+    toast('Script set to: '+label,'i');
+  });
+});
+
+// ════════════════════════════════════════════
+// ACCESSIBILITY MODES
+// ════════════════════════════════════════════
+function applyAcc(){
+  document.body.classList.toggle('hc',S.hc);
+  document.body.classList.toggle('lt',S.lt);
+  document.getElementById('btn-hc').textContent=S.hc?'☀️':'🌙';
+  document.getElementById('btn-lt').textContent=S.lt?'A':'Aa';
+}
+document.getElementById('btn-hc').addEventListener('click',()=>{
+  S.hc=!S.hc;
+  localStorage.setItem('va_hc',S.hc);
+  applyAcc();
+  toast(S.hc?'High contrast mode ON':'High contrast mode OFF','i');
+});
+document.getElementById('btn-lt').addEventListener('click',()=>{
+  S.lt=!S.lt;
+  localStorage.setItem('va_lt',S.lt);
+  applyAcc();
+  toast(S.lt?'Large font mode ON':'Large font mode OFF','i');
+});
+applyAcc();
+
+// ════════════════════════════════════════════
+// TRANSLATOR MODULE
+// ════════════════════════════════════════════
+let micR=null,micOn=false,lastRes=null;
+
+function initTr(){
+  document.getElementById('mic-btn')?.addEventListener('click',()=>micOn?stopMic():startMic());
+  document.getElementById('clr-btn')?.addEventListener('click',clrTr);
+  document.getElementById('tr-btn')?.addEventListener('click',doTr);
+  document.getElementById('t-in')?.addEventListener('input',e=>document.getElementById('ch-ct').textContent=e.target.value.length+' chars');
+  document.getElementById('t-in')?.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.shiftKey){
+      e.preventDefault();
+      doTr();
+    }
+  });
+}
+
+function startMic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ toast('Voice input requires Google Chrome or MS Edge browser','e'); return; }
+  micR=new SR();
+  micR.lang='hi-IN';
+  micR.interimResults=true;
+  micR.continuous=false;
+  
+  micR.onstart=()=>{ 
+    micOn=true; 
+    setPipe('stt','pa'); 
+    setMic(true); 
+  };
+  
+  micR.onresult=e=>{
+    const t=Array.from(e.results).map(r=>r[0].transcript).join('');
+    document.getElementById('t-in').value=t;
+    document.getElementById('ch-ct').textContent=t.length+' chars';
+    if(e.results[e.results.length-1].isFinal){ 
+      setPipe('stt','pd'); 
+      doTr(true); 
+    }
+  };
+  
+  micR.onerror=e=>{
+    console.error("STT Error:", e.error);
+    setPipe('stt','pe');
+    if (e.error === 'not-allowed') {
+      toast('Microphone permission blocked. Please enable permission in browser settings.','e');
+    } else {
+      toast('Speech Recognition Error: ' + e.error, 'e');
+    }
+    stopMic();
+  };
+  
+  micR.onend=()=>{
+    stopMic();
+  };
+  
+  micR.start();
+}
+
+function stopMic(){
+  micOn=false;
+  if(micR){
+    try {
+      micR.stop();
+    } catch(e) {
+      // Ignore if already stopped
+    }
+    micR=null;
+  }
+  setMic(false);
+}
+
+function setMic(on){
+  const b=document.getElementById('mic-btn');
+  if(!b)return;
+  b.className='mic '+(on?'m-r':'m-i');
+  b.textContent=on?'⏹️':'🎙️';
+}
+
+async function doTr(autoSpeak = false){
+  const text=document.getElementById('t-in').value.trim();
+  if(!text)return;
+  const t0=performance.now();
+  setPipe('stt','pd');
+  setPipe('mt','pa');
+  document.getElementById('pt').textContent='Translating...';
+  
+  const handleTrResult = (res) => {
+    lastRes = res;
+    const ms = Math.round(performance.now() - t0);
+    setPipe('mt', 'pd');
+    setPipe('tts', 'pd');
+    document.getElementById('pt').textContent = '⚡ ' + ms + 'ms';
+    renderTr(res);
+    const tb = document.getElementById('tts-btn'), cb = document.getElementById('cpy-btn');
+    if (tb) {
+      tb.disabled = false;
+      tb.onclick = () => speak(res);
+    }
+    if (cb) {
+      cb.disabled = false;
+      cb.onclick = () => navigator.clipboard.writeText(`${res.o}\n${res.d}\n${res.r}`).then(() => toast('Copied to clipboard!', 's'));
+    }
+    rec('tr', { hindi: text, olchiki: res.o, cat: res.cat });
+    localStorage.setItem('va_last', text);
+    if (autoSpeak && res && res.conf !== 'low') {
+      speak(res);
+    }
+  };
+
+  try {
+    const resFetch = await fetch('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text })
+    });
+    if (resFetch.ok) {
+      const res = await resFetch.json();
+      handleTrResult(res);
+      return;
+    }
+  } catch (e) {
+    console.warn("Translation server unavailable, using offline fallback", e);
+  }
+
+  // Offline Fallback
+  setTimeout(() => {
+    const res = lookup(text);
+    handleTrResult(res);
+  }, 260 + Math.random() * 180);
+}
+
+function lookup(text){
+  const n=text.trim().toLowerCase();
+  for(const[k,cat]of Object.entries(PH)){
+    for(const p of cat.phrases){
+      if(p.h.toLowerCase()===n)return{...p,conf:'high',cat:k};
+    }
+  }
+  const words=n.split(/[\s,।]+/).filter(w=>w.length>1);
+  for(const w of words){
+    for(const[k,cat]of Object.entries(PH)){
+      const m=cat.phrases.find(p=>p.h.toLowerCase().includes(w)||w.includes(p.h.toLowerCase()));
+      if(m)return{...m,conf:'medium',cat:k};
+    }
+  }
+  return{o:'⚠️ ᱚᱞ ᱪᱤᱠᱤ ᱵᱟᱹᱱᱩᱜᱼᱟ',d:`"${text}" — contribute this word!`,r:'Use "Teach the App" to add this phrase.',a:text,conf:'low',cat:'greetings'};
+}
+
+function renderTr(res){
+  const ol=document.getElementById('o-ol'),dv=document.getElementById('o-dv'),ro=document.getElementById('o-ro'),cf=document.getElementById('cf-el');
+  const sc=S.script;
+  if(sc==='olchiki'){
+    ol.textContent=res.o;
+    dv.textContent=res.d?'देवनागरी: '+res.d:'';
+    ro.textContent=res.r?'English: '+res.r:'';
+  }else if(sc==='devanagari'){
+    ol.textContent=res.d||res.o;
+    dv.textContent=res.o?'Ol Chiki: '+res.o:'';
+    ro.textContent=res.r?'English: '+res.r:'';
+  }else{
+    ol.textContent=res.r||res.d;
+    dv.textContent=res.o?'Ol Chiki: '+res.o:'';
+    ro.textContent=res.d?'Devanagari: '+res.d:'';
+  }
+  ol.style.cssText='color:'+(res.conf==='low'?'rgba(255,255,255,.25)':'var(--amber)')+';font-size:'+(res.conf==='low'?'18px':'28px');
+  const cm={high:{t:'✓ High Confidence',c:'var(--green-lt)'},medium:{t:'~ Partial Match',c:'var(--amber)'},low:{t:'✗ Word Not Found',c:'#ff7b6b'}};
+  cf.textContent=(cm[res.conf]||cm.low).t;
+  cf.style.color=(cm[res.conf]||cm.low).c;
+}
+
+function speak(res){
+  if(!window.speechSynthesis){
+    toast('Text-to-speech audio not supported in this browser','e');
+    return;
+  }
+  setPipe('tts','pa');
+  const ut=new SpeechSynthesisUtterance(res?.a||res?.r||res?.d||res?.h||'');
+  const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('hi')||v.lang.includes('IN'));
+  if(v)ut.voice=v;
+  ut.rate=0.85;
+  ut.pitch=1.05;
+  const btn=document.getElementById('tts-btn');
+  ut.onstart=()=>{if(btn)btn.textContent='🔊 Playing...';};
+  ut.onend=()=>{if(btn)btn.textContent='🔊 Play Audio';setPipe('tts','pd');};
+  speechSynthesis.cancel();
+  speechSynthesis.speak(ut);
+}
+
+function clrTr(){
+  document.getElementById('t-in').value='';
+  const ol=document.getElementById('o-ol');
+  ol.textContent='Translation will appear here...';
+  ol.style.cssText='color:rgba(255,255,255,.25);font-size:18px';
+  document.getElementById('o-dv').textContent='';
+  document.getElementById('o-ro').textContent='';
+  document.getElementById('cf-el').textContent='';
+  document.getElementById('tts-btn').disabled=true;
+  document.getElementById('cpy-btn').disabled=true;
+  document.getElementById('ch-ct').textContent='0 chars';
+  ['stt','mt','tts'].forEach(s=>setPipe(s,'pi'));
+  document.getElementById('pt').textContent='Ready';
+  lastRes=null;
+}
+function setPipe(s,cls){const el=document.getElementById('ps-'+s);if(el)el.className='ps '+cls;}
+
+// ════════════════════════════════════════════
+// PHRASEBOOK MODULE
+// ════════════════════════════════════════════
+let pbCat='all',pbPlay=null;
+
+function initPb(){
+  const c=document.getElementById('pb-cats');
+  if(!c)return;
+  c.innerHTML='';
+  const all=document.createElement('button');
+  all.className='chip act';
+  all.textContent='All';
+  all.dataset.cat='all';
+  c.appendChild(all);
+  for(const[k,v]of Object.entries(PH)){
+    const b=document.createElement('button');
+    b.className='chip';
+    b.textContent=v.icon+' '+(v.label.split('|')[1]?.trim()||v.label);
+    b.dataset.cat=k;
+    c.appendChild(b);
+  }
+  c.addEventListener('click',e=>{
+    const btn=e.target.closest('.chip');
+    if(!btn)return;
+    c.querySelectorAll('.chip').forEach(x=>x.classList.remove('act'));
+    btn.classList.add('act');
+    pbCat=btn.dataset.cat;
+    rpb(pbPhrases());
+  });
+  document.getElementById('pb-srch')?.addEventListener('input',()=>rpb(pbPhrases()));
+  rpb(pbPhrases());
+}
+
+function pbPhrases(){
+  const q=document.getElementById('pb-srch')?.value?.toLowerCase()||'';
+  let all=[];
+  for(const[k,cat]of Object.entries(PH)){
+    if(pbCat!=='all'&&k!==pbCat)continue;
+    cat.phrases.forEach(p=>all.push({...p,cat:k}));
+  }
+  if(q){
+    all=all.filter(p=>p.h.toLowerCase().includes(q)||p.r?.toLowerCase().includes(q)||p.o?.includes(q)||p.d?.toLowerCase().includes(q));
+  }
+  return all;
+}
+
+function rpb(phrases){
+  const g=document.getElementById('pb-grid');
+  if(!g)return;
+  if(!phrases.length){
+    g.innerHTML='<div style="color:var(--text3);padding:24px;grid-column:1/-1;text-align:center">No phrases found for this category or search query.</div>';
+    return;
+  }
+  g.innerHTML='';
+  phrases.forEach((p,i)=>{
+    const card=document.createElement('div');
+    card.className='pc';
+    card.tabIndex=0;
+    const sw=p.c||'var(--amber)';
+    const sc=S.script;
+    let main,s1;
+    if(sc==='olchiki'){
+      main=p.o;
+      s1=p.d?'देवनागरी: '+p.d:'';
+    }else if(sc==='devanagari'){
+      main=p.d||p.o;
+      s1=p.o?'Ol Chiki: '+p.o:'';
+    }else{
+      main=p.r||p.d;
+      s1=p.o?'Ol Chiki: '+p.o:'';
+    }
+    card.innerHTML=`
+      <div class="psw" style="background:${sw}"></div>
+      <div class="pco">
+        <div class="phi">${p.h}${p.e?' '+p.e:''}</div>
+        <div class="pol ol">${main}</div>
+        ${s1?`<div class="pde">${s1}</div>`:''}
+        ${p.r?`<div class="pro">${p.r}</div>`:''}
+      </div>
+      <button class="plb" id="plb-${i}" title="Listen Pronunciation">▶</button>
+    `;
+    const pb=card.querySelector(`#plb-${i}`);
+    const pf=()=>{
+      if(pbPlay&&pbPlay!==pb){
+        pbPlay.classList.remove('playing');
+        pbPlay.textContent='▶';
+      }
+      pb.classList.add('playing');
+      pb.textContent='⏸';
+      pbPlay=pb;
+      rec('pb',{hindi:p.h,cat:p.cat});
+      const ut=new SpeechSynthesisUtterance(p.a||p.r||p.h);
+      const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('hi'));
+      if(v)ut.voice=v;
+      ut.rate=0.85;
+      ut.onend=()=>{
+        pb.classList.remove('playing');
+        pb.textContent='▶';
+        if(pbPlay===pb)pbPlay=null;
+      };
+      speechSynthesis.cancel();
+      speechSynthesis.speak(ut);
+    };
+    pb.addEventListener('click',e=>{e.stopPropagation();pf();});
+    card.addEventListener('click',pf);
+    card.addEventListener('keydown',e=>{if(e.key==='Enter')pf();});
+    g.appendChild(card);
+  });
+}
+
+// ════════════════════════════════════════════
+// BILINGUAL QUEST (GAME) MODULE
+// ════════════════════════════════════════════
+let gameScore = parseInt(localStorage.getItem('bq_score')) || 0;
+let gameStreak = 0;
+let gameHighScore = parseInt(localStorage.getItem('bq_high')) || 0;
+let gameCat = 'all';
+let currentGamePhrases = [];
+let currentQuestion = null;
+let answeredCorrectly = false;
+
+function playSound(type) {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    const ctx = new AudioContext();
+    if (type === 'correct') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+      osc.frequency.setValueAtTime(392, ctx.currentTime); // G4
+      osc.frequency.setValueAtTime(523.25, ctx.currentTime + 0.12); // C5
+      osc.start(); osc.stop(ctx.currentTime + 0.4);
+    } else if (type === 'incorrect') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.type = 'sawtooth';
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+      osc.frequency.setValueAtTime(140, ctx.currentTime);
+      osc.frequency.linearRampToValueAtTime(80, ctx.currentTime + 0.3);
+      osc.start(); osc.stop(ctx.currentTime + 0.35);
+    }
+  } catch (e) {
+    console.warn("Audio Context error:", e);
+  }
+}
+
+function initWs(){
+  initGame();
+}
+
+function initGame() {
+  document.getElementById('game-score').textContent = gameScore;
+  document.getElementById('game-streak').textContent = gameStreak + ' 🔥';
+  document.getElementById('game-high').textContent = gameHighScore;
+
+  const catsContainer = document.getElementById('game-cats');
+  if (catsContainer) {
+    catsContainer.innerHTML = '';
+    const allBtn = document.createElement('button');
+    allBtn.className = 'chip' + (gameCat === 'all' ? ' act' : '');
+    allBtn.textContent = 'All Categories';
+    allBtn.onclick = () => selectGameCat('all', allBtn);
+    catsContainer.appendChild(allBtn);
+
+    for (const [key, val] of Object.entries(PH)) {
+      const btn = document.createElement('button');
+      btn.className = 'chip' + (gameCat === key ? ' act' : '');
+      btn.textContent = val.icon + ' ' + (val.label.split('|')[1]?.trim() || val.label);
+      btn.onclick = () => selectGameCat(key, btn);
+      catsContainer.appendChild(btn);
+    }
+  }
+
+  document.querySelectorAll('.game-opt').forEach(opt => {
+    opt.onclick = () => handleGameAnswer(opt);
+  });
+
+  const nextBtn = document.getElementById('game-next-btn');
+  if (nextBtn) {
+    nextBtn.onclick = loadNextQuestion;
+  }
+
+  const hintBtn = document.getElementById('game-hint-btn');
+  if (hintBtn) {
+    hintBtn.onclick = playSpeechHint;
+  }
+
+  loadNextQuestion();
+}
+
+function selectGameCat(cat, btn) {
+  gameCat = cat;
+  document.querySelectorAll('#game-cats .chip').forEach(c => c.classList.remove('act'));
+  btn.classList.add('act');
+  gameStreak = 0;
+  document.getElementById('game-streak').textContent = '0 🔥';
+  loadNextQuestion();
+}
+
+function playSpeechHint() {
+  if (!currentQuestion) return;
+  const target = currentQuestion.correct;
+  const text = target.a || target.r || target.h;
+  const ut = new SpeechSynthesisUtterance(text);
+  const v = speechSynthesis.getVoices().find(v => v.lang.startsWith('hi'));
+  if (v) ut.voice = v;
+  ut.rate = 0.8;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(ut);
+  toast('🔊 Playing audio pronunciation hint...', 'i');
+}
+
+function loadNextQuestion() {
+  answeredCorrectly = false;
+  document.getElementById('game-feedback').textContent = '';
+  document.getElementById('game-feedback').style.color = '';
+  document.getElementById('game-next-btn').style.display = 'none';
+  document.querySelectorAll('.game-opt').forEach(opt => {
+    opt.className = 'btn bg2 game-opt';
+    opt.disabled = false;
+  });
+
+  let pool = [];
+  for (const [key, val] of Object.entries(PH)) {
+    if (gameCat === 'all' || gameCat === key) {
+      val.phrases.forEach(p => pool.push({ ...p, catKey: key }));
+    }
+  }
+
+  if (pool.length < 4) {
+    pool = [];
+    for (const [key, val] of Object.entries(PH)) {
+      val.phrases.forEach(p => pool.push({ ...p, catKey: key }));
+    }
+  }
+
+  const correctIdx = Math.floor(Math.random() * pool.length);
+  const correctPhrase = pool[correctIdx];
+
+  const wrongPool = pool.filter(p => p.h !== correctPhrase.h);
+  const wrongPhrases = [];
+  while (wrongPhrases.length < 3 && wrongPool.length > 0) {
+    const idx = Math.floor(Math.random() * wrongPool.length);
+    const item = wrongPool.splice(idx, 1)[0];
+    wrongPhrases.push(item);
+  }
+
+  const options = [correctPhrase, ...wrongPhrases].sort(() => Math.random() - 0.5);
+
+  currentQuestion = {
+    correct: correctPhrase,
+    options: options
+  };
+
+  const catInfo = PH[correctPhrase.catKey];
+  document.getElementById('game-cat-badge').textContent = catInfo?.label?.split('|')[1]?.trim() || correctPhrase.catKey;
+  document.getElementById('game-visual').textContent = catInfo?.icon || '🌱';
+  document.getElementById('game-q-text').textContent = correctPhrase.h;
+
+  document.querySelectorAll('.game-opt').forEach((btn, idx) => {
+    const p = options[idx];
+    let displayText = '';
+    const sc = S.script;
+    if (sc === 'olchiki') {
+      displayText = p.o;
+    } else if (sc === 'devanagari') {
+      displayText = p.d || p.o;
+    } else {
+      displayText = p.r || p.o;
+    }
+    btn.textContent = displayText;
+  });
+}
+
+function handleGameAnswer(opt) {
+  if (answeredCorrectly) return;
+  
+  const selectedIdx = parseInt(opt.dataset.idx);
+  const selectedPhrase = currentQuestion.options[selectedIdx];
+  const isCorrect = selectedPhrase.h === currentQuestion.correct.h;
+
+  if (isCorrect) {
+    answeredCorrectly = true;
+    playSound('correct');
+    opt.classList.add('correct');
+    
+    document.querySelectorAll('.game-opt').forEach(btn => btn.disabled = true);
+    
+    gameStreak++;
+    const basePoints = 10;
+    const bonus = gameStreak >= 3 ? basePoints : 0;
+    const pointsGained = basePoints + bonus;
+    gameScore += pointsGained;
+
+    if (gameScore > gameHighScore) {
+      gameHighScore = gameScore;
+      localStorage.setItem('bq_high', gameHighScore);
+      document.getElementById('game-high').textContent = gameHighScore;
+    }
+    
+    localStorage.setItem('bq_score', gameScore);
+    document.getElementById('game-score').textContent = gameScore;
+    document.getElementById('game-streak').textContent = gameStreak + ' 🔥';
+
+    const feedbackList = ["बिल्कुल सही! 🌟", "शाबाश! (Sabas) 🏆", "बहुत अच्छा! 🌿", "अद्भुत! 💎"];
+    const phrase = feedbackList[Math.floor(Math.random() * feedbackList.length)];
+    const feedbackEl = document.getElementById('game-feedback');
+    feedbackEl.textContent = phrase + (bonus > 0 ? " (Double Points! 🔥)" : "");
+    feedbackEl.style.color = 'var(--green-lt)';
+
+    triggerConfetti();
+    document.getElementById('game-next-btn').style.display = 'block';
+    
+    rec('pb', { hindi: currentQuestion.correct.h, cat: currentQuestion.correct.catKey });
+  } else {
+    playSound('incorrect');
+    opt.classList.add('incorrect');
+    opt.disabled = true;
+    
+    gameStreak = 0;
+    document.getElementById('game-streak').textContent = '0 🔥';
+
+    const card = document.getElementById('game-card');
+    card.classList.add('shake');
+    setTimeout(() => card.classList.remove('shake'), 400);
+
+    const feedbackEl = document.getElementById('game-feedback');
+    feedbackEl.textContent = "गलत जवाब, फिर से प्रयास करें! ❌";
+    feedbackEl.style.color = '#ff7b6b';
+  }
+}
+
+function triggerConfetti() {
+  const container = document.getElementById('game-confetti');
+  if (!container) return;
+  container.innerHTML = '';
+  const emojis = ['🌟', '✨', '🍃', '🔥', '🎉', '🌱'];
+  for (let i = 0; i < 15; i++) {
+    const el = document.createElement('span');
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.position = 'absolute';
+    el.style.left = '50%';
+    el.style.top = '50%';
+    el.style.fontSize = '24px';
+    el.style.transform = `translate(-50%, -50%)`;
+    el.style.pointerEvents = 'none';
+    
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 80 + Math.random() * 160;
+    const tx = Math.cos(angle) * distance;
+    const ty = Math.sin(angle) * distance - 40;
+
+    el.animate([
+      { transform: `translate(-50%, -50%) scale(0.5)`, opacity: 1 },
+      { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1.2)`, opacity: 0 }
+    ], {
+      duration: 800 + Math.random() * 400,
+      easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      fill: 'forwards'
+    });
+    
+    container.appendChild(el);
+  }
+}
+
+// ════════════════════════════════════════════
+// LESSONS MODULE
+// ════════════════════════════════════════════
+function initLes(){
+  const g=document.getElementById('les-grid');
+  if(!g)return;
+  g.innerHTML='';
+  LESSONS.forEach(l=>{
+    const c=document.createElement('div');
+    c.className='lcard';
+    const ch=l.vocab.slice(0,3).map(v=>`<span class="lcp">${v.o}</span>`).join('');
+    c.innerHTML=`
+      <div class="lt">
+        <div class="le">${l.icon}</div>
+        <div class="li">
+          <div class="ll">${l.level}</div>
+          <div class="ltt">${l.title}</div>
+          <div class="lst2 ol">${l.sant}</div>
+        </div>
+      </div>
+      <div class="lb">
+        <div class="lm">
+          <span class="lmi">⏱️ ${l.dur}</span>
+          <span class="lmi">📐 ${l.skill}</span>
+          <span class="lmi">📍 ${l.acts.length} acts</span>
+        </div>
+        <div class="lo">${l.obj}</div>
+        <div class="lch">${ch}</div>
+      </div>
+    `;
+    c.addEventListener('click',()=>openL(l));
+    g.appendChild(c);
+  });
+}
+
+function openL(l){
+  document.getElementById('les-list').style.display='none';
+  const det=document.getElementById('les-det');
+  det.classList.add('open');
+  document.getElementById('les-hdr').textContent='🎓 '+l.title;
+  rec('ls',{title:l.title});
+
+  const actsH=l.acts.map(a=>`
+    <div class="ats-step">
+      <div class="sd">${a.ic}</div>
+      <div class="sb2">
+        <div class="sn">Step ${a.n} — ${a.ty}</div>
+        <div class="sh2">${a.hi}</div>
+        <div class="ss ol">${a.sa}</div>
+      </div>
+    </div>
+  `).join('');
+
+  const vocH=l.vocab.map(v=>`
+    <div class="pc" style="cursor:default">
+      <div class="psw"></div>
+      <div class="pco">
+        <div class="phi">${v.h}</div>
+        <div class="pol ol">${v.o}</div>
+        <div class="pro">${v.r}</div>
+      </div>
+      <button class="plb" onclick="(function(){const u=new SpeechSynthesisUtterance('${v.r||v.h}');u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)})()">▶</button>
+    </div>
+  `).join('');
+
+  det.innerHTML=`
+    <button class="bk" onclick="closeL()">← Back to Lessons</button>
+    <div class="card mb20" style="background:rgba(20,80,40,.45)">
+      <div style="padding:24px;display:flex;gap:20px;align-items:flex-start">
+        <div style="font-size:56px">${l.icon}</div>
+        <div>
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--green-lt);margin-bottom:4px">${l.level} · ${l.skill}</div>
+          <div style="font-size:22px;font-weight:800;color:#fff;margin-bottom:4px">${l.title}</div>
+          <div class="ol" style="font-size:18px;color:var(--amber);margin-bottom:8px">${l.sant}</div>
+          <div style="font-size:14px;color:var(--text2)">${l.obj}</div>
+        </div>
+        <div style="margin-left:auto;text-align:right;flex-shrink:0">
+          <div style="font-size:13px;color:var(--text3)">⏱️ ${l.dur}</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:24px;flex-wrap:wrap">
+      <div>
+        <div class="sh mb16">📋 Lesson Activities</div>
+        <div class="ats">${actsH}</div>
+        <div class="card" style="padding:18px;margin-top:20px;border-color:rgba(244,185,66,.35)">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--amber);margin-bottom:8px;font-weight:700">✅ Assessment Criterion</div>
+          <div style="font-size:14px;color:var(--text2)">${l.assessment}</div>
+        </div>
+      </div>
+      <div>
+        <div class="sh mb14">📚 Key Vocabulary</div>
+        <div style="display:flex;flex-direction:column;gap:12px">${vocH}</div>
+      </div>
+    </div>
+  `;
+}
+function closeL(){
+  document.getElementById('les-list').style.display='block';
+  const d=document.getElementById('les-det');
+  d.classList.remove('open');
+  d.innerHTML='';
+  document.getElementById('les-hdr').textContent='🎓 FLN Lesson Library';
+}
+window.closeL=closeL;
+
+// ════════════════════════════════════════════
+// COMMUNITY CONTRIBUTE MODULE
+// ════════════════════════════════════════════
+let cMR=null,cBlob=null,cURL=null,cOn=false,cCt=0;
+
+function initC(){
+  cCt=S.stats.ct;
+  updC();
+  document.getElementById('bmic')?.addEventListener('click',()=>cOn?stopC():startC());
+  document.getElementById('sav-btn')?.addEventListener('click',saveC);
+  document.getElementById('prv-btn')?.addEventListener('click',()=>{
+    if(!cURL)return;
+    const a=new Audio(cURL);
+    const b=document.getElementById('prv-btn');
+    b.textContent='⏸ Playing...';
+    a.onended=()=>{b.textContent='▶️ Preview';};
+    a.play().catch(()=>toast('Could not play audio preview','e'));
+  });
+}
+
+async function startC(){
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    cMR=new MediaRecorder(stream);
+    const ch=[];
+    cMR.ondataavailable=e=>{if(e.data.size>0)ch.push(e.data);};
+    cMR.onstop=()=>{
+      cBlob=new Blob(ch,{type:'audio/webm'});
+      cURL=URL.createObjectURL(cBlob);
+      document.getElementById('prv-btn').disabled=false;
+      document.getElementById('sav-btn').disabled=false;
+      document.getElementById('r-sts').textContent='✅ Recording saved! Click Save to submit.';
+      document.getElementById('r-sts').style.color='var(--green-lt)';
+      stream.getTracks().forEach(t=>t.stop());
+    };
+    cMR.start();
+    cOn=true;
+    document.getElementById('bmic').classList.add('rec');
+    document.getElementById('bmic').textContent='⏹️';
+    document.getElementById('r-sts').textContent='🔴 Recording... Press mic to stop';
+    document.getElementById('r-sts').style.color='#ff7b6b';
+    toast('🎙️ Recording started! Speak clearly','i');
+    setTimeout(()=>{if(cOn)stopC();},30000);
+  }catch(e){
+    toast('Microphone access denied. Please enable permission in browser settings.','e');
+  }
+}
+
+function stopC(){
+  cOn=false;
+  if(cMR&&cMR.state!=='inactive')cMR.stop();
+  document.getElementById('bmic').classList.remove('rec');
+  document.getElementById('bmic').textContent='🎙️';
+}
+
+async function saveC(){
+  const hi=document.getElementById('c-in').value.trim();
+  if(!hi){
+    toast('Please enter the Hindi word or phrase first','e');
+    return;
+  }
+  if(!cBlob){
+    toast('Please record audio before saving','e');
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('audio', cBlob, 'contribution.webm');
+  formData.append('hindi', hi);
+
+  try {
+    const resContribute = await fetch('/api/contribute', {
+      method: 'POST',
+      body: formData
+    });
+    
+    if (resContribute.ok) {
+      toast(`✅ "${hi}" saved to server! Thank you.`,'s');
+      loadRecentContributions();
+      
+      document.getElementById('c-in').value='';
+      cBlob=null;
+      cURL=null;
+      document.getElementById('prv-btn').disabled=true;
+      document.getElementById('sav-btn').disabled=true;
+      document.getElementById('r-sts').textContent='Press mic to record';
+      document.getElementById('r-sts').style.color='var(--text3)';
+      
+      cCt++;
+      S.stats.ct++;
+      saveSt();
+      updC();
+      rec('ct',{hindi:hi});
+      return;
+    }
+  } catch (e) {
+    console.warn("Failed to upload contribution to server, falling back to local simulation", e);
+  }
+
+  // Fallback local storage
+  cCt++;
+  S.stats.ct++;
+  saveSt();
+  updC();
+  addCI(hi);
+  rec('ct',{hindi:hi});
+  document.getElementById('c-in').value='';
+  cBlob=null;
+  cURL=null;
+  document.getElementById('prv-btn').disabled=true;
+  document.getElementById('sav-btn').disabled=true;
+  document.getElementById('r-sts').textContent='Press mic to record';
+  document.getElementById('r-sts').style.color='var(--text3)';
+  toast(`✅ "${hi}" saved locally.`,'s');
+}
+
+function updC(){
+  document.getElementById('c-num').textContent=cCt;
+  document.getElementById('c-bar').style.width=Math.min((cCt/50)*100,100)+'%';
+}
+function addCI(hi){
+  const l=document.getElementById('rec-list');
+  if(!l)return;
+  const it=document.createElement('div');
+  it.className='ci';
+  it.innerHTML=`<div class="cav">😊</div><div>You recorded "<strong style="color:var(--amber)">${hi}</strong>"</div>`;
+  l.insertBefore(it,l.firstChild);
+  if(l.children.length>5)l.removeChild(l.lastChild);
+}
+
+async function loadRecentContributions() {
+  try {
+    const res = await fetch('/api/contributions');
+    if (res.ok) {
+      const contributions = await res.json();
+      const total = contributions.length;
+      document.getElementById('c-num').textContent = total;
+      document.getElementById('c-bar').style.width = Math.min((total/50)*100, 100) + '%';
+      
+      const l = document.getElementById('rec-list');
+      if (l) {
+        l.innerHTML = '';
+        contributions.slice(-5).reverse().forEach(c => {
+          const item = document.createElement('div');
+          item.className = 'ci';
+          const match = lookup(c.hindi);
+          let olchikiText = match.conf !== 'low' ? match.o : 'ᱚᱞ ᱪᱤᱠᱤ...';
+          
+          item.innerHTML = `
+            <div class="cav">👩‍💻</div>
+            <div style="flex:1; font-size: 13px;">
+              Contributed <strong>"${c.hindi}"</strong> → <span class="ol amb">${olchikiText}</span>
+            </div>
+            <button class="plb" style="width:28px;height:28px;font-size:11px" onclick="playSavedContribution('/contributions/${c.filename}')">▶</button>
+          `;
+          l.appendChild(item);
+        });
+      }
+    }
+  } catch (e) {
+    console.warn("Failed to load contributions from server", e);
+  }
+}
+
+window.playSavedContribution = function(url) {
+  const audio = new Audio(url);
+  audio.play().catch(e => toast('Could not play saved contribution', 'e'));
+};
+
+// ════════════════════════════════════════════
+// DASHBOARD MODULE
+// ════════════════════════════════════════════
+function initDash(){rdash();}
+function rdash(){
+  const st=S.stats;
+  document.getElementById('d-tr').textContent=st.tr;
+  document.getElementById('d-pb').textContent=st.pb;
+  document.getElementById('d-ws').textContent=st.ws;
+  document.getElementById('d-ct').textContent=st.ct;
+  document.getElementById('d-date').textContent=new Date().toLocaleDateString('hi-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  
+  const mx=Math.max(...Object.values(st.tp),1);
+  [['gr','greetings'],['nu','numbers'],['co','colors'],['cl','classroom'],['an','animals'],['bo','body_parts']].forEach(([k,t])=>{
+    const p=Math.round(((st.tp[t]||0)/mx)*100);
+    const pf=document.getElementById('pf-'+k),pp=document.getElementById('pp-'+k);
+    if(pf)pf.style.width=p+'%';
+    if(pp)pp.textContent=p+'%';
+  });
+  
+  const al=document.getElementById('act-list');
+  if(!al)return;
+  if(!st.acts.length){
+    al.innerHTML='<div style="color:var(--text3);font-size:14px;text-align:center;padding:20px">No activity yet. Start translating or playing phrases!</div>';
+    return;
+  }
+  al.innerHTML=st.acts.slice(0,8).map(a=>`
+    <div class="ai">
+      <div class="aic ${a.cls}">${a.icon}</div>
+      <div class="ade">${a.desc}</div>
+      <div class="atm">${a.time}</div>
+    </div>
+  `).join('');
+  
+  const clr=document.getElementById('clr-h');
+  if(clr)clr.onclick=()=>{
+    st.acts=[];
+    saveSt();
+    rdash();
+    toast('Activity history cleared','i');
+  };
+}
+
+// ════════════════════════════════════════════
+// INITIALIZATION BOOTSTRAP
+// ════════════════════════════════════════════
+(async function(){
+  try {
+    const resPhrases = await fetch('/api/phrases');
+    if (resPhrases.ok) {
+      const data = await resPhrases.json();
+      const mapped = {};
+      for (const [catKey, catVal] of Object.entries(data)) {
+        mapped[catKey] = {
+          label: catVal.label,
+          icon: catVal.icon,
+          phrases: catVal.phrases.map(p => ({
+            h: p.hindi || p.h,
+            o: p.olchiki || p.o,
+            d: p.devanagari || p.d,
+            r: p.roman || p.r,
+            a: p.audio_hint || p.a
+          }))
+        };
+      }
+      Object.assign(PH, mapped);
+    }
+  } catch (e) {
+    console.warn("Using offline fallback for phrases", e);
+  }
+  
+  try {
+    const resLessons = await fetch('/api/lessons');
+    if (resLessons.ok) {
+      const data = await resLessons.json();
+      const mapped = data.map(l => ({
+        id: l.id,
+        title: l.title_hindi || l.title,
+        sant: l.title_santhali || l.sant,
+        level: l.level,
+        icon: l.icon,
+        dur: l.duration || l.dur,
+        skill: l.fln_skill || l.skill,
+        obj: l.objective_hindi || l.obj,
+        assessment: l.assessment,
+        vocab: (l.vocabulary || l.vocab || []).map(v => ({
+          h: v.hindi || v.h,
+          o: v.olchiki || v.o,
+          r: v.roman || v.r
+        })),
+        acts: (l.activities || l.acts || []).map(a => ({
+          n: a.step || a.n,
+          ic: a.icon || a.ic,
+          ty: a.type === 'teacher_action' ? 'Teacher Action' : (a.type === 'student_activity' ? 'Student Activity' : (a.type === 'group_activity' ? 'Group Song' : (a.type === 'pair_work' ? 'Pair Work' : a.type || a.ty))),
+          hi: a.hindi || a.hi,
+          sa: a.santhali || a.sa
+        }))
+      }));
+      LESSONS.length = 0;
+      LESSONS.push(...mapped);
+    }
+  } catch (e) {
+    console.warn("Using offline fallback for lessons", e);
+  }
+
+  updateUILanguage();
+  const p=location.hash.slice(1)||'home';
+  go(PAGES[p]?p:'home',false);
+})();
+console.log('%c🌿 Fluenta AI — Real-Time Translation & Pedagogy','color:#f4b942;font-size:16px;font-weight:bold');
+</script>
+</body>
+</html>
